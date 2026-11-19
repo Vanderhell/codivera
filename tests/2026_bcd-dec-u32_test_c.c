@@ -1,0 +1,10 @@
+#include "pc_bcd_dec_u32.h"
+#include "roundmath/bcd_decode_u32.h"
+#include "roundmath/bcd_encode_u32.h"
+#include <stdint.h>
+#include <stdio.h>
+static uint32_t state=0x082efa98u;
+static uint32_t rng(void){state^=state<<13;state^=state>>17;state^=state<<5;return state;}
+static int oracle(uint32_t b,uint32_t *out){uint32_t value=0u,mul=1u;unsigned i;for(i=0;i<8u;++i){uint32_t d=(b>>(4u*i))&15u;if(d>9u)return 0;value+=d*mul;mul*=10u;}if(value==0u)return 0;return pc_bcd_encode_u32(value-1u,out);}
+static int check(uint32_t b){uint32_t a=77u,e=77u;int x=pc_bcd_dec_u32(b,&a),y=oracle(b,&e);return x==y&&(!x||a==e)&&(x||a==77u);}
+int main(void){uint32_t x,i;if(!check(1u)||!pc_bcd_dec_u32(1u,&x)||x!=0u)return 1;for(x=0;x<=65535u;++x)if(!check(x))return 2;for(i=0;i<1000000u;++i)if(!check(rng()))return 3;if(!pc_bcd_dec_u32(0x10000000u,&x)||x!=0x09999999u||!check(0u)||!check(0xaaaaaaaa))return 4;if(pc_bcd_dec_u32(0u,0))return 5;puts("PASS exhaustive low uint16, 1M seeded words vs decode/decrement/encode oracle");return 0;}

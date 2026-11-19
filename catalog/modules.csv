@@ -1,0 +1,100 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+109,bcd_encode_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/0109_bcd_encode_u32,1,1,1,true,medium,source domain encoding
+110,bcd_decode_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/0110_bcd_decode_u32,1,1,1,true,medium,source domain encoding
+111,bcd_add_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/0111_bcd_add_u32,1,1,1,true,medium,source domain encoding
+112,bcd_sub_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/0112_bcd_sub_u32,1,1,1,true,medium,source domain encoding
+854,table_validate_monotonic_i32,utility,general_helpers,products/families/utility/general_helpers/0854_table_validate_monotonic_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+855,table_spacing_min_i32,utility,general_helpers,products/families/utility/general_helpers/0855_table_spacing_min_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+856,table_spacing_max_i32,utility,general_helpers,products/families/utility/general_helpers/0856_table_spacing_max_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+857,table_uniform_step_i32,utility,general_helpers,products/families/utility/general_helpers/0857_table_uniform_step_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+959,pack_fixed_width_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/0959_pack_fixed_width_u32,1,1,1,true,medium,source domain encoding
+960,unpack_fixed_width_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/0960_unpack_fixed_width_u32,1,1,1,true,medium,source domain encoding
+1089,mu_law_encode_q,encoding,wire_and_binary,products/families/encoding/wire_and_binary/1089_mu_law_encode_q,1,1,1,false,medium,source domain encoding
+1090,mu_law_decode_q,encoding,wire_and_binary,products/families/encoding/wire_and_binary/1090_mu_law_decode_q,1,1,1,false,medium,source domain encoding
+1091,a_law_encode_q,encoding,wire_and_binary,products/families/encoding/wire_and_binary/1091_a_law_encode_q,1,1,1,false,medium,source domain encoding
+1092,a_law_decode_q,encoding,wire_and_binary,products/families/encoding/wire_and_binary/1092_a_law_decode_q,1,1,1,false,medium,source domain encoding
+1986,bcd_digit_sum_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/1986_bcd_digit_sum_u32,1,1,1,false,medium,source domain encoding
+2021,bcd_validate_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2021_bcd_validate_u32,1,1,1,false,medium,source domain encoding
+2022,bcd_digit_count_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2022_bcd_digit_count_u32,1,1,1,false,medium,source domain encoding
+2023,bcd_get_digit_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2023_bcd_get_digit_u32,1,1,1,false,medium,source domain encoding
+2024,bcd_set_digit_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2024_bcd_set_digit_u32,1,1,1,false,medium,source domain encoding
+2025,bcd_inc_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2025_bcd_inc_u32,1,1,1,false,medium,source domain encoding
+2026,bcd_dec_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2026_bcd_dec_u32,1,1,1,false,medium,source domain encoding
+2027,bcd_compare_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2027_bcd_compare_u32,1,1,1,false,medium,source domain encoding
+2028,bcd_clamp_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2028_bcd_clamp_u32,1,1,1,false,medium,source domain encoding
+2029,bcd_to_ascii_pair_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2029_bcd_to_ascii_pair_u32,1,1,1,false,medium,source domain encoding
+2139,pack_u16_pair_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2139_pack_u16_pair_u32,1,1,1,false,medium,source domain encoding
+2165,load_be16_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2165_load_be16_u32,1,1,1,false,medium,source domain encoding
+2166,load_le16_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2166_load_le16_u32,1,1,1,false,medium,source domain encoding
+2167,load_be24_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2167_load_be24_u32,1,1,1,false,medium,source domain encoding
+2168,load_le24_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2168_load_le24_u32,1,1,1,false,medium,source domain encoding
+2169,load_be32_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2169_load_be32_u32,1,1,1,false,medium,source domain encoding
+2170,load_le32_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2170_load_le32_u32,1,1,1,false,medium,source domain encoding
+2171,store_be16_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2171_store_be16_u32,1,1,1,false,medium,source domain encoding
+2172,store_le16_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2172_store_le16_u32,1,1,1,false,medium,source domain encoding
+2173,store_be24_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2173_store_be24_u32,1,1,1,false,medium,source domain encoding
+2174,store_le24_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2174_store_le24_u32,1,1,1,false,medium,source domain encoding
+2175,store_be32_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2175_store_be32_u32,1,1,1,false,medium,source domain encoding
+2176,store_le32_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/2176_store_le32_u32,1,1,1,false,medium,source domain encoding
+2181,cobs_overhead_u32,utility,general_helpers,products/families/utility/general_helpers/2181_cobs_overhead_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2182,cobs_encoded_length_u32,utility,general_helpers,products/families/utility/general_helpers/2182_cobs_encoded_length_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2183,slip_encoded_length_u32,utility,general_helpers,products/families/utility/general_helpers/2183_slip_encoded_length_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2185,escape_count_u32,utility,general_helpers,products/families/utility/general_helpers/2185_escape_count_u32,1,1,1,false,high,explicit operation-name cross-domain review
+2211,rll_violation_count_u32,utility,general_helpers,products/families/utility/general_helpers/2211_rll_violation_count_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2240,checksum_incremental_delta_u32,utility,general_helpers,products/families/utility/general_helpers/2240_checksum_incremental_delta_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2248,majority_decode5_u32,utility,general_helpers,products/families/utility/general_helpers/2248_majority_decode5_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2249,majority_decode7_u32,utility,general_helpers,products/families/utility/general_helpers/2249_majority_decode7_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2257,dualrail_validate_u32,utility,general_helpers,products/families/utility/general_helpers/2257_dualrail_validate_u32,0,0,0,false,medium,utility subfamily name rule; inspect contract
+2259,complement_code_validate_u32,utility,general_helpers,products/families/utility/general_helpers/2259_complement_code_validate_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2260,complement_code_decode_u32,utility,general_helpers,products/families/utility/general_helpers/2260_complement_code_decode_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3005,can_bitrate_error_ppm_i32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3005_can_bitrate_error_ppm_i32,1,1,1,false,medium,source domain encoding
+3008,can_stuffing_worstcase_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3008_can_stuffing_worstcase_u32,1,1,1,false,medium,source domain encoding
+3021,lin_checksum_classic_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3021_lin_checksum_classic_u32,1,1,1,false,medium,source domain encoding
+3022,lin_checksum_enhanced_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3022_lin_checksum_enhanced_u32,1,1,1,false,medium,source domain encoding
+3023,lin_pid_parity_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3023_lin_pid_parity_u32,1,1,1,false,medium,source domain encoding
+3024,lin_pid_validate_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3024_lin_pid_validate_u32,1,1,1,false,medium,source domain encoding
+3039,lin_wakeup_pulse_check_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3039_lin_wakeup_pulse_check_u32,1,1,1,false,medium,source domain encoding
+3068,spi_cs_setup_ticks_u32,utility,general_helpers,products/families/utility/general_helpers/3068_spi_cs_setup_ticks_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3090,i2c_address7_validate_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/3090_i2c_address7_validate_u32,1,1,1,false,high,explicit operation-name cross-domain review
+3104,onewire_write0_window_u32,signal,filters_and_measurements,products/families/signal/filters_and_measurements/3104_onewire_write0_window_u32,1,1,1,false,high,explicit operation-name cross-domain review
+3110,onewire_crc8_step_u32,utility,general_helpers,products/families/utility/general_helpers/3110_onewire_crc8_step_u32,1,1,2,false,medium,utility subfamily name rule; inspect contract
+3112,onewire_rom_validate_u32,utility,general_helpers,products/families/utility/general_helpers/3112_onewire_rom_validate_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3114,onewire_search_branch_u32,utility,general_helpers,products/families/utility/general_helpers/3114_onewire_search_branch_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3115,onewire_search_discrepancy_u32,utility,general_helpers,products/families/utility/general_helpers/3115_onewire_search_discrepancy_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3123,usb_endpoint_interval_u32,utility,general_helpers,products/families/utility/general_helpers/3123_usb_endpoint_interval_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3124,usb_frame_number_delta_u32,utility,general_helpers,products/families/utility/general_helpers/3124_usb_frame_number_delta_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3125,usb_microframe_delta_u32,utility,general_helpers,products/families/utility/general_helpers/3125_usb_microframe_delta_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3154,ble_hop_step_u32,utility,general_helpers,products/families/utility/general_helpers/3154_ble_hop_step_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3162,ieee154_frame_airtime_u32,utility,general_helpers,products/families/utility/general_helpers/3162_ieee154_frame_airtime_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3169,ieee154_superframe_slot_u32,utility,general_helpers,products/families/utility/general_helpers/3169_ieee154_superframe_slot_u32,1,1,0,false,medium,utility subfamily name rule; inspect contract
+3170,ieee154_beacon_interval_u32,utility,general_helpers,products/families/utility/general_helpers/3170_ieee154_beacon_interval_u32,1,1,0,false,medium,utility subfamily name rule; inspect contract
+3182,lora_payload_symbols_u32,utility,general_helpers,products/families/utility/general_helpers/3182_lora_payload_symbols_u32,1,1,0,false,medium,utility subfamily name rule; inspect contract
+3185,lora_lowdatarate_flag_u32,utility,general_helpers,products/families/utility/general_helpers/3185_lora_lowdatarate_flag_u32,1,1,0,false,medium,utility subfamily name rule; inspect contract
+3196,lora_symbol_count_limit_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/3196_lora_symbol_count_limit_u32,1,1,1,false,high,explicit operation-name cross-domain review
+3252,packet_success_streak_u32,utility,general_helpers,products/families/utility/general_helpers/3252_packet_success_streak_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3312,cpx_symbol_distance_q,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/3312_cpx_symbol_distance_q,1,1,2,false,high,explicit operation-name cross-domain review
+3611,rgb565_pack_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3611_rgb565_pack_u32,1,1,1,false,medium,source domain encoding
+3612,rgb565_unpack_r_u8,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3612_rgb565_unpack_r_u8,1,1,1,false,medium,source domain encoding
+3613,rgb565_unpack_g_u8,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3613_rgb565_unpack_g_u8,1,1,1,false,medium,source domain encoding
+3614,rgb565_unpack_b_u8,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3614_rgb565_unpack_b_u8,1,1,1,false,medium,source domain encoding
+3623,rgb_to_hsv_q,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3623_rgb_to_hsv_q,1,1,1,false,medium,source domain encoding
+3625,rgb_to_hsl_q,encoding,wire_and_binary,products/families/encoding/wire_and_binary/3625_rgb_to_hsl_q,1,1,1,false,medium,source domain encoding
+3741,gnss_tow_wrap_u32,utility,general_helpers,products/families/utility/general_helpers/3741_gnss_tow_wrap_u32,1,1,0,false,medium,utility subfamily name rule; inspect contract
+3742,gnss_tow_delta_u32,utility,general_helpers,products/families/utility/general_helpers/3742_gnss_tow_delta_u32,1,1,0,false,medium,utility subfamily name rule; inspect contract
+4001,canfd_dlc_to_len_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4001_canfd_dlc_to_len_u32,1,1,0,true,medium,source domain encoding
+4002,canfd_len_to_dlc_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4002_canfd_len_to_dlc_u32,1,1,0,false,medium,source domain encoding
+4008,canfd_stuffing_bound_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4008_canfd_stuffing_bound_u32,0,0,0,false,medium,source domain encoding
+4009,canfd_crc_bits_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4009_canfd_crc_bits_u32,1,1,1,false,medium,source domain encoding
+4017,canfd_payload_rate_q,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4017_canfd_payload_rate_q,0,0,0,false,medium,source domain encoding
+4026,modbus_silent_interval_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4026_modbus_silent_interval_u32,1,1,1,false,medium,source domain encoding
+4081,ipv4_mask_from_prefix_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4081_ipv4_mask_from_prefix_u32,1,1,1,false,medium,source domain encoding
+4088,ipv4_is_private_bool,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4088_ipv4_is_private_bool,1,1,1,false,medium,source domain encoding
+4089,ipv4_is_multicast_bool,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4089_ipv4_is_multicast_bool,1,1,1,false,medium,source domain encoding
+4090,ipv4_is_loopback_bool,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4090_ipv4_is_loopback_bool,1,1,1,false,medium,source domain encoding
+4091,ipv4_is_linklocal_bool,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4091_ipv4_is_linklocal_bool,1,1,1,false,medium,source domain encoding
+4093,ipv4_range_size_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4093_ipv4_range_size_u32,1,1,1,false,medium,source domain encoding
+4099,ipv4_common_prefix_u32,encoding,wire_and_binary,products/families/encoding/wire_and_binary/4099_ipv4_common_prefix_u32,1,1,1,false,medium,source domain encoding
+4109,tcpseq_sack_span_u32,utility,general_helpers,products/families/utility/general_helpers/4109_tcpseq_sack_span_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4121,udp_payload_max_u32,utility,general_helpers,products/families/utility/general_helpers/4121_udp_payload_max_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4136,udp_checksum_span_u32,utility,general_helpers,products/families/utility/general_helpers/4136_udp_checksum_span_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4141,mqtt_remaining_length_bytes_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/4141_mqtt_remaining_length_bytes_u32,1,1,1,false,high,explicit operation-name cross-domain review

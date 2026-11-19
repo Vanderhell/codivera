@@ -1,0 +1,12 @@
+candidate_id,primitive_name,test,reason
+110,bcd_decode_u32,test_basic.c,broken relative include in source package
+1089,mu_law_encode_q,test_mu_law.c,broken relative include in source package
+1090,mu_law_decode_q,test_mu_law_decode.c,broken relative include in source package
+1091,a_law_encode_q,test_a_law.c,broken relative include in source package
+1092,a_law_decode_q,test_a_law_decode.c,broken relative include in source package
+3039,lin_wakeup_pulse_check_u32,test_wakeup.c,broken relative include in source package
+3068,spi_cs_setup_ticks_u32,test_setup.c,broken relative include in source package
+3090,i2c_address7_validate_u32,test_address7.c,broken relative include in source package
+3104,onewire_write0_window_u32,test_write0.c,broken relative include in source package
+3110,onewire_crc8_step_u32,emit_crc8.c,broken relative include in source package
+3110,onewire_crc8_step_u32,test_crc8.c,broken relative include in source package

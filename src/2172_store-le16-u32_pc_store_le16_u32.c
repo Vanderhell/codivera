@@ -1,0 +1,10 @@
+#include <stddef.h>
+#include "pc_store_le16_u32.h"
+
+bool pc_store_le16_u32(uint32_t value, uint8_t *data, size_t length)
+{
+    if (data == NULL || length < 2u || value > UINT32_C(0xFFFF)) return false;
+    data[0] = (uint8_t)value;
+    data[1] = (uint8_t)(value >> 8);
+    return true;
+}
