@@ -38,8 +38,8 @@ int main(void)
     for (address = UINT32_C(0xC0A80000); address <= UINT32_C(0xC0A8FFFF); ++address)
         if (!pc_ipv4_is_private_bool(address)) return 5;
     for (i = 0u; i < UINT32_C(1000000); ++i) {
-        const uint32_t address = next_u32();
-        if (pc_ipv4_is_private_bool(address) != (range_oracle(address) != 0)) return 6;
+        const uint32_t random_address = next_u32();
+        if (pc_ipv4_is_private_bool(random_address) != (range_oracle(random_address) != 0)) return 6;
     }
     return 0;
 }
