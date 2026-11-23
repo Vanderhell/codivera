@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Codivera — Checksums, error correction, wire formats and protocol codecs"></p>
+<p align="center"><img src="assets/banner.svg" alt="Codivera"></p>
 
 # Codivera
 
-**Checksums, error correction, wire formats and protocol codecs.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
