@@ -1,5 +1,5 @@
 #include "../include/pc_bcd_decode_u32.h"
-#include "../../0109_rm_bcd_encode_u32/implementation/pc_bcd_encode_u32.h"
+#include "pc_bcd_encode_u32.h"
 #include <stdint.h>
 #include <stdio.h>
 #define CHECK(x) do { if (!(x)) { fprintf(stderr,"failed line %d\n",__LINE__); return 1; } } while (0)

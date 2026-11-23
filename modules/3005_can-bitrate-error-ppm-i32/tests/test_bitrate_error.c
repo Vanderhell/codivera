@@ -1,6 +1,7 @@
 #include "pc_can_bitrate_error_ppm_i32.h"
 
 #include <assert.h>
+#include <stddef.h>
 #include <limits.h>
 #include <stdint.h>
 

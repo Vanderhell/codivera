@@ -1,6 +1,6 @@
 #include <assert.h>
 #include <stdint.h>
-#include "../include/pc_i2c_address7_validate_u32.c"
+#include "pc_i2c_address7_validate_u32.h"
 int main(void) {
     uint32_t state=0x3090A11u;
     for (uint32_t a=0; a<=255u; ++a) assert(pc_i2c_address7_validate_u32(a)==(a<=0x7Fu));

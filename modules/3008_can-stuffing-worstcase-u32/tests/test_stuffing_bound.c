@@ -1,5 +1,6 @@
 #include "pc_can_stuffing_worstcase_u32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 
 int main(void)

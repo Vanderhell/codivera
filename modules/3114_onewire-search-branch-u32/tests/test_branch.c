@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/pc_onewire_search_branch_u32.h"
 #include <assert.h>
 #include <stdint.h>

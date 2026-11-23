@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_ieee154_frame_airtime_u32.h"
 #include <assert.h>
 #include <stdint.h>

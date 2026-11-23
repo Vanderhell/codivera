@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include "../include/pc_spi_cs_setup_ticks_u32.c"
+#include "pc_spi_cs_setup_ticks_u32.h"
 int main(void) {
     uint32_t out=55u, seed=0x3068A11u;
     for (uint32_t ns=0; ns<=1000u; ++ns) {

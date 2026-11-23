@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_modbus_silent_interval_u32.h"
 
 #include <assert.h>

@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_table_spacing_min_i32.h"
 #include <assert.h>
 #include <limits.h>

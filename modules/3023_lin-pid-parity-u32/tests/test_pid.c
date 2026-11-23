@@ -1,5 +1,6 @@
 #include "pc_lin_pid_parity_u32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 
 static uint32_t oracle(uint32_t id)

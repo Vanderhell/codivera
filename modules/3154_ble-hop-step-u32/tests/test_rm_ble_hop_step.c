@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_ble_hop_step_u32.h"
 #include <assert.h>
 #include <stdint.h>

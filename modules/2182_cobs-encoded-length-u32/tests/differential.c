@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_cobs_encoded_length_u32.h"
 #include <stdint.h>
 #include <stdio.h>

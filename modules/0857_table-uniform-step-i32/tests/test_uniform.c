@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_table_uniform_step_i32.h"
 #include <assert.h>
 #include <limits.h>

@@ -1,6 +1,6 @@
 #include <assert.h>
 #include <stdint.h>
-#include "../include/pc_onewire_crc8_step_u32.c"
+#include "pc_onewire_crc8_step_u32.h"
 int main(void) {
     uint32_t out=0u;
     for (uint32_t crc=0; crc<=255u; ++crc) {

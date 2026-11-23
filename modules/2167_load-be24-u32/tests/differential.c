@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_load_be24_u32.h"
 #include <stdint.h>
 #include <stdio.h>

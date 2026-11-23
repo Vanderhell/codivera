@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/a_law_encode_q.h"
+#include "pc_a_law_encode_q.h"
 
 static int16_t decode(uint8_t code)
 {

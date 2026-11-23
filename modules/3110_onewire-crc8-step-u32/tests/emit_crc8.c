@@ -1,6 +1,6 @@
 #include <inttypes.h>
 #include <stdio.h>
-#include "../include/pc_onewire_crc8_step_u32.c"
+#include "pc_onewire_crc8_step_u32.h"
 int main(void) {
     for(uint32_t crc=0;crc<256u;++crc) for(uint32_t b=0;b<256u;++b) {
         uint32_t out=0u;

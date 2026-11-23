@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "canfd_crc_bits_u32.h"
 
 #include <assert.h>
