@@ -1,5 +1,5 @@
-#include "pc_lin_pid_validate_u32.h"
-#include "roundmath/pc_lin_pid_parity_u32.h"
+#include <codivera/lin_pid_validate_u32.h>
+#include <codivera/lin_pid_parity_u32.h>
 #include <assert.h>
 #include <stdint.h>
 
@@ -17,9 +17,9 @@ static bool oracle(uint32_t pid)
 }
 int main(void)
 {
-    for(uint32_t pid=0u;pid<256u;++pid)assert(pc_lin_pid_validate_u32(pid)==oracle(pid));
+    for(uint32_t pid=0u;pid<256u;++pid)assert(codivera_lin_pid_validate_u32(pid)==oracle(pid));
     uint32_t seed=UINT32_C(0x3024A11D);
-    for(uint32_t i=0u;i<1000000u;++i){uint32_t pid=next(&seed);assert(pc_lin_pid_validate_u32(pid)==oracle(pid));}
-    for(uint32_t id=0u;id<64u;++id){uint32_t expected;assert(pc_lin_pid_parity_u32(id,&expected));assert(pc_lin_pid_validate_u32(expected));}
+    for(uint32_t i=0u;i<1000000u;++i){uint32_t pid=next(&seed);assert(codivera_lin_pid_validate_u32(pid)==oracle(pid));}
+    for(uint32_t id=0u;id<64u;++id){uint32_t expected;assert(codivera_lin_pid_parity_u32(id,&expected));assert(codivera_lin_pid_validate_u32(expected));}
     return 0;
 }

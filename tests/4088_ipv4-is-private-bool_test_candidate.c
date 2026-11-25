@@ -1,4 +1,4 @@
-#include "pc_ipv4_is_private_bool.h"
+#include <codivera/ipv4_is_private_bool.h>
 
 #include <stdint.h>
 
@@ -29,17 +29,17 @@ int main(void)
     uint32_t i;
     uint32_t address;
     for (i = 0u; i < (uint32_t)(sizeof(boundaries) / sizeof(boundaries[0])); ++i) {
-        if (pc_ipv4_is_private_bool(boundaries[i]) != (range_oracle(boundaries[i]) != 0)) return 1;
+        if (codivera_ipv4_is_private_bool(boundaries[i]) != (range_oracle(boundaries[i]) != 0)) return 1;
     }
     for (address = UINT32_C(0x0A000000); address <= UINT32_C(0x0AFFFFFF); ++address)
-        if (!pc_ipv4_is_private_bool(address)) return 3;
+        if (!codivera_ipv4_is_private_bool(address)) return 3;
     for (address = UINT32_C(0xAC100000); address <= UINT32_C(0xAC1FFFFF); ++address)
-        if (!pc_ipv4_is_private_bool(address)) return 4;
+        if (!codivera_ipv4_is_private_bool(address)) return 4;
     for (address = UINT32_C(0xC0A80000); address <= UINT32_C(0xC0A8FFFF); ++address)
-        if (!pc_ipv4_is_private_bool(address)) return 5;
+        if (!codivera_ipv4_is_private_bool(address)) return 5;
     for (i = 0u; i < UINT32_C(1000000); ++i) {
         const uint32_t random_address = next_u32();
-        if (pc_ipv4_is_private_bool(random_address) != (range_oracle(random_address) != 0)) return 6;
+        if (codivera_ipv4_is_private_bool(random_address) != (range_oracle(random_address) != 0)) return 6;
     }
     return 0;
 }

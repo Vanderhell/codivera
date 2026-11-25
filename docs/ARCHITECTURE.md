@@ -1,20 +1,19 @@
-# Codivera Architecture and integration
+# Architecture
 
-## Project layout
+## Product layout
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+- `include/codivera/` contains 97 self-contained public headers: 96 callable APIs and one public complex-value type.
+- `src/` contains 96 separately compilable C translation units with descriptive file names.
+- `tests/` contains maintained direct tests, the installed-package consumer, and test-only compatibility material.
+- `modules/` retains original module source and oracle tests. CMake does not install these files. When enabled, CMake compiles preserved implementations separately and runs test-source snapshots against the namespaced library.
+- `docs/` describes API inventory, testing, architecture, and currently measured or unmeasured performance.
 
-## CMake integration
+## Linking and dependencies
 
-```cmake
-add_subdirectory(path/to/codivera)
-target_link_libraries(your_target PRIVATE codivera)
-```
+The `Codivera::Codivera` target is a static C99 library with explicit production source membership. The public include path is target-scoped. Product CMake options use the `CODIVERA_` prefix. Tests and archived source checks are opt-in for dependency consumers. CMake install rules export a package config for `find_package(Codivera CONFIG)`.
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
+Direct integration is possible by compiling selected `src/*.c` files and including `include/`; verify any operation-specific dependencies by building the selected sources. Public functions and public types use the `codivera_` prefix. No mandatory operating-system service, heap allocation, or external library is declared by the product build.
 
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+## Contract limits
+
+Header inclusion and strict host compilation are checked automatically. That does not prove all semantic contracts or family ownership are fully reconciled. See the [audit register](AUDIT.md).

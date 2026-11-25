@@ -1,4 +1,4 @@
-#include "pc_checksum_incremental_delta_u32.h"
+#include <codivera/checksum_incremental_delta_u32.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -30,7 +30,7 @@ static int check(const uint16_t *other, uint32_t count,
                  uint32_t old_value, uint32_t new_value)
 {
     const uint16_t checksum = reference_checksum(other, count, old_value);
-    const uint16_t updated = pc_checksum_incremental_delta_u32(
+    const uint16_t updated = codivera_checksum_incremental_delta_u32(
         checksum, old_value, new_value);
     return updated == reference_checksum(other, count, new_value) &&
            (old_value != new_value || updated == checksum);
@@ -47,9 +47,9 @@ int main(void)
     uint32_t i;
     uint32_t value;
     if (reference_checksum(rfc_other, 1u, UINT32_C(0x55550000)) != UINT16_C(0xDD2F) ||
-        pc_checksum_incremental_delta_u32(UINT16_C(0xDD2F), UINT32_C(0x55550000),
+        codivera_checksum_incremental_delta_u32(UINT16_C(0xDD2F), UINT32_C(0x55550000),
                                            UINT32_C(0x32850000)) != 0u) return 1;
-    if (pc_checksum_incremental_delta_u32(0u, UINT32_C(0x55550000),
+    if (codivera_checksum_incremental_delta_u32(0u, UINT32_C(0x55550000),
                                            UINT32_C(0x55550000)) != 0u) return 2;
     if (!check(other, 5u, 0u, 0u) ||
         !check(nonzero_other, 1u, 0u, UINT32_MAX) ||

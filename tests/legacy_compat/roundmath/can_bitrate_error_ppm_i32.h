@@ -1,0 +1,7 @@
+#ifndef CODIVERA_LEGACY_CAN_BITRATE_ERROR_PPM_I32_H
+#define CODIVERA_LEGACY_CAN_BITRATE_ERROR_PPM_I32_H
+
+#include <codivera/can_bitrate_error_ppm_i32.h>
+#define pc_can_bitrate_error_ppm_i32 codivera_can_bitrate_error_ppm_i32
+
+#endif /* CODIVERA_LEGACY_CAN_BITRATE_ERROR_PPM_I32_H */

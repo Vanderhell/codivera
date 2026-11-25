@@ -1,4 +1,4 @@
-#include "pc_udp_payload_max_u32.h"
+#include <codivera/udp_payload_max_u32.h>
 #include <stdint.h>
 
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
@@ -31,28 +31,28 @@ int main(void)
     uint32_t expected;
     uint32_t actual;
 
-    CHECK(pc_udp_payload_max_u32(1500u, 4u, 20u, &actual) && actual == 1472u);
-    CHECK(pc_udp_payload_max_u32(1500u, 4u, 60u, &actual) && actual == 1432u);
-    CHECK(pc_udp_payload_max_u32(1500u, 6u, 40u, &actual) && actual == 1452u);
-    CHECK(pc_udp_payload_max_u32(100000u, 4u, 20u, &actual) && actual == 65507u);
-    CHECK(pc_udp_payload_max_u32(100000u, 6u, 40u, &actual) && actual == 65527u);
-    CHECK(pc_udp_payload_max_u32(28u, 4u, 20u, &actual) && actual == 0u);
+    CHECK(codivera_udp_payload_max_u32(1500u, 4u, 20u, &actual) && actual == 1472u);
+    CHECK(codivera_udp_payload_max_u32(1500u, 4u, 60u, &actual) && actual == 1432u);
+    CHECK(codivera_udp_payload_max_u32(1500u, 6u, 40u, &actual) && actual == 1452u);
+    CHECK(codivera_udp_payload_max_u32(100000u, 4u, 20u, &actual) && actual == 65507u);
+    CHECK(codivera_udp_payload_max_u32(100000u, 6u, 40u, &actual) && actual == 65527u);
+    CHECK(codivera_udp_payload_max_u32(28u, 4u, 20u, &actual) && actual == 0u);
 
     actual = UINT32_C(0xA5A5A5A5);
-    CHECK(!pc_udp_payload_max_u32(27u, 4u, 20u, &actual));
+    CHECK(!codivera_udp_payload_max_u32(27u, 4u, 20u, &actual));
     CHECK(actual == UINT32_C(0xA5A5A5A5));
-    CHECK(!pc_udp_payload_max_u32(1500u, 4u, 21u, &actual));
-    CHECK(!pc_udp_payload_max_u32(1500u, 4u, 64u, &actual));
-    CHECK(!pc_udp_payload_max_u32(1500u, 6u, 39u, &actual));
-    CHECK(!pc_udp_payload_max_u32(1500u, 5u, 20u, &actual));
-    CHECK(!pc_udp_payload_max_u32(UINT32_MAX, 6u, UINT32_MAX, &actual));
-    CHECK(!pc_udp_payload_max_u32(1500u, 4u, 20u, 0));
+    CHECK(!codivera_udp_payload_max_u32(1500u, 4u, 21u, &actual));
+    CHECK(!codivera_udp_payload_max_u32(1500u, 4u, 64u, &actual));
+    CHECK(!codivera_udp_payload_max_u32(1500u, 6u, 39u, &actual));
+    CHECK(!codivera_udp_payload_max_u32(1500u, 5u, 20u, &actual));
+    CHECK(!codivera_udp_payload_max_u32(UINT32_MAX, 6u, UINT32_MAX, &actual));
+    CHECK(!codivera_udp_payload_max_u32(1500u, 4u, 20u, 0));
 
     for (uint32_t header = 20u; header <= 60u; header += 4u) {
         for (uint32_t mtu = 0u; mtu <= 65575u; ++mtu) {
             int valid = reference(mtu, 4u, header, &expected);
             actual = UINT32_C(0xA5A5A5A5);
-            CHECK(pc_udp_payload_max_u32(mtu, 4u, header, &actual) == (valid != 0));
+            CHECK(codivera_udp_payload_max_u32(mtu, 4u, header, &actual) == (valid != 0));
             if (valid) CHECK(actual == expected);
             else CHECK(actual == UINT32_C(0xA5A5A5A5));
         }
@@ -61,7 +61,7 @@ int main(void)
         for (uint32_t mtu = 0u; mtu <= 65575u; ++mtu) {
             int valid = reference(mtu, 6u, header, &expected);
             actual = UINT32_C(0xA5A5A5A5);
-            CHECK(pc_udp_payload_max_u32(mtu, 6u, header, &actual) == (valid != 0));
+            CHECK(codivera_udp_payload_max_u32(mtu, 6u, header, &actual) == (valid != 0));
             if (valid) CHECK(actual == expected);
             else CHECK(actual == UINT32_C(0xA5A5A5A5));
         }
@@ -85,7 +85,7 @@ int main(void)
             state = state * UINT32_C(1664525) + UINT32_C(1013904223);
             mtu = header + 8u + state % (UINT32_MAX - header - 7u);
             CHECK(reference(mtu, version, header, &expected));
-            CHECK(pc_udp_payload_max_u32(mtu, version, header, &actual));
+            CHECK(codivera_udp_payload_max_u32(mtu, version, header, &actual));
             CHECK(actual == expected);
         }
     }

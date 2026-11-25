@@ -1,0 +1,7 @@
+#ifndef CODIVERA_LEGACY_USB_FRAME_NUMBER_DELTA_U32_H
+#define CODIVERA_LEGACY_USB_FRAME_NUMBER_DELTA_U32_H
+
+#include <codivera/usb_frame_number_delta_u32.h>
+#define pc_usb_frame_number_delta_u32 codivera_usb_frame_number_delta_u32
+
+#endif /* CODIVERA_LEGACY_USB_FRAME_NUMBER_DELTA_U32_H */

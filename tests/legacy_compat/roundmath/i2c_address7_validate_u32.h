@@ -1,0 +1,7 @@
+#ifndef CODIVERA_LEGACY_I2C_ADDRESS7_VALIDATE_U32_H
+#define CODIVERA_LEGACY_I2C_ADDRESS7_VALIDATE_U32_H
+
+#include <codivera/i2c_address7_validate_u32.h>
+#define pc_i2c_address7_validate_u32 codivera_i2c_address7_validate_u32
+
+#endif /* CODIVERA_LEGACY_I2C_ADDRESS7_VALIDATE_U32_H */

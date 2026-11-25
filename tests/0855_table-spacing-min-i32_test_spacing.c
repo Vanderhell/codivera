@@ -1,7 +1,7 @@
 #include <stddef.h>
-#include "pc_table_spacing_min_i32.h"
+#include <codivera/table_spacing_min_i32.h>
 #include <assert.h>
-#ifdef PC_EMBEDDED_TEST
+#ifdef CODIVERA_EMBEDDED_TEST
 #define TABLE_RANDOM_CASES 1000u
 #else
 #define TABLE_RANDOM_CASES 100000u
@@ -60,7 +60,7 @@ int main(void)
             for (i = 0u; i < n; ++i) { a[i] = (int32_t)(x % 7u) - 3; x /= 7u; }
             if (!oracle(a, n, &expected)) valid = false;
             got = 999u;
-            assert(pc_table_spacing_min_i32(a, n, &got) == valid);
+            assert(codivera_table_spacing_min_i32(a, n, &got) == valid);
             if (valid) assert(got == expected);
             else assert(got == 999u);
             ++tested;
@@ -73,7 +73,7 @@ int main(void)
         }
         qsort(a, len, sizeof(a[0]), compare_i32);
         assert(oracle(a, len, &expected));
-        assert(pc_table_spacing_min_i32(a, len, &got) && got == expected);
+        assert(codivera_table_spacing_min_i32(a, len, &got) && got == expected);
     }
     for (i = 0u; i < TABLE_RANDOM_CASES; ++i) {
         uint32_t len = next_u32() % 127u + 2u;
@@ -81,7 +81,7 @@ int main(void)
         for (j = 0u; j < len; ++j) a[j] = from_bits(next_u32());
         valid = oracle(a, len, &expected);
         got = 777u;
-        assert(pc_table_spacing_min_i32(a, len, &got) == valid);
+        assert(codivera_table_spacing_min_i32(a, len, &got) == valid);
         if (valid) assert(got == expected);
         else assert(got == 777u);
     }
@@ -90,18 +90,18 @@ int main(void)
         static const int32_t dup[] = {-1, -1, 0};
         static const int32_t bad[] = {INT32_MIN, 0, -1};
         got = 777u;
-        assert(pc_table_spacing_min_i32(full, 2u, &got) && got == UINT32_MAX);
-        assert(pc_table_spacing_min_i32(dup, 3u, &got) && got == 0u);
+        assert(codivera_table_spacing_min_i32(full, 2u, &got) && got == UINT32_MAX);
+        assert(codivera_table_spacing_min_i32(dup, 3u, &got) && got == 0u);
         got = 777u;
-        assert(!pc_table_spacing_min_i32(bad, 3u, &got) && got == 777u);
-        assert(!pc_table_spacing_min_i32(full, 1u, &got) && got == 777u);
-        assert(!pc_table_spacing_min_i32(NULL, 2u, &got) && got == 777u);
-        assert(!pc_table_spacing_min_i32(full, 2u, NULL));
+        assert(!codivera_table_spacing_min_i32(bad, 3u, &got) && got == 777u);
+        assert(!codivera_table_spacing_min_i32(full, 1u, &got) && got == 777u);
+        assert(!codivera_table_spacing_min_i32(NULL, 2u, &got) && got == 777u);
+        assert(!codivera_table_spacing_min_i32(full, 2u, NULL));
     }
     {
         size_t k;
         for (k = 0u; k < 128u; ++k) a[k] = (int32_t)k;
-        assert(pc_table_spacing_min_i32(a, 128u, &got) && got == 1u);
+        assert(codivera_table_spacing_min_i32(a, 128u, &got) && got == 1u);
     }
     printf("minimum spacing tests passed: exhaustive=%lu, embedded seeded=%u\n", (unsigned long)tested, (unsigned)(2u * TABLE_RANDOM_CASES));
     return 0;

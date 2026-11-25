@@ -1,4 +1,4 @@
-#include "pc_ipv4_range_size_u32.h"
+#include <codivera/ipv4_range_size_u32.h>
 
 #include <stddef.h>
 #include <stdint.h>
@@ -31,22 +31,22 @@ int main(void)
         for (last = 0u; last < 256u; ++last) {
             actual = UINT32_C(0xA5A5A5A5);
             expected = UINT32_C(0xA5A5A5A5);
-            if (pc_ipv4_range_size_u32(first, last, &actual) != oracle(first, last, &expected)) return 1;
+            if (codivera_ipv4_range_size_u32(first, last, &actual) != oracle(first, last, &expected)) return 1;
             if (actual != expected) return 2;
         }
     }
     actual = 77u;
-    if (pc_ipv4_range_size_u32(0u, UINT32_MAX, &actual) || actual != 77u) return 3;
-    if (pc_ipv4_range_size_u32(9u, 8u, &actual) || actual != 77u) return 4;
-    if (pc_ipv4_range_size_u32(0u, 1u, NULL)) return 5;
-    if (!pc_ipv4_range_size_u32(0u, UINT32_MAX - 1u, &actual) || actual != UINT32_MAX) return 6;
-    if (!pc_ipv4_range_size_u32(UINT32_MAX, UINT32_MAX, &actual) || actual != 1u) return 7;
+    if (codivera_ipv4_range_size_u32(0u, UINT32_MAX, &actual) || actual != 77u) return 3;
+    if (codivera_ipv4_range_size_u32(9u, 8u, &actual) || actual != 77u) return 4;
+    if (codivera_ipv4_range_size_u32(0u, 1u, NULL)) return 5;
+    if (!codivera_ipv4_range_size_u32(0u, UINT32_MAX - 1u, &actual) || actual != UINT32_MAX) return 6;
+    if (!codivera_ipv4_range_size_u32(UINT32_MAX, UINT32_MAX, &actual) || actual != 1u) return 7;
 
     for (i = 0u; i < UINT32_C(1000000); ++i) {
         first = next_u32(); last = next_u32();
         actual = UINT32_C(0x5AA55AA5);
         expected = UINT32_C(0x5AA55AA5);
-        if (pc_ipv4_range_size_u32(first, last, &actual) != oracle(first, last, &expected)) return 8;
+        if (codivera_ipv4_range_size_u32(first, last, &actual) != oracle(first, last, &expected)) return 8;
         if (actual != expected) return 9;
     }
     return 0;

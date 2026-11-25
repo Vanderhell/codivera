@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(CodiveraConsumer LANGUAGES C)
+find_package(Codivera CONFIG REQUIRED)
+enable_testing()
+add_executable(codivera_consumer main.c)
+target_link_libraries(codivera_consumer PRIVATE Codivera::Codivera)
+add_test(NAME codivera_installed_consumer COMMAND codivera_consumer)

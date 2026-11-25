@@ -1,4 +1,4 @@
-#include "pc_lin_pid_parity_u32.h"
+#include <codivera/lin_pid_parity_u32.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -12,12 +12,12 @@ static uint32_t oracle(uint32_t id)
 int main(void)
 {
     uint32_t out=0xDEADBEEFu;
-    assert(pc_lin_pid_parity_u32(1u,&out)&&out==0xC1u);
-    assert(pc_lin_pid_parity_u32(0x3Fu,&out)&&out==0xBFu);
-    for(uint32_t id=0u;id<64u;++id){assert(pc_lin_pid_parity_u32(id,&out));assert(out==oracle(id));}
+    assert(codivera_lin_pid_parity_u32(1u,&out)&&out==0xC1u);
+    assert(codivera_lin_pid_parity_u32(0x3Fu,&out)&&out==0xBFu);
+    for(uint32_t id=0u;id<64u;++id){assert(codivera_lin_pid_parity_u32(id,&out));assert(out==oracle(id));}
     out=0xDEADBEEFu;
-    assert(!pc_lin_pid_parity_u32(64u,&out)&&out==0xDEADBEEFu);
-    assert(!pc_lin_pid_parity_u32(UINT32_MAX,&out)&&out==0xDEADBEEFu);
-    assert(!pc_lin_pid_parity_u32(1u,NULL));
+    assert(!codivera_lin_pid_parity_u32(64u,&out)&&out==0xDEADBEEFu);
+    assert(!codivera_lin_pid_parity_u32(UINT32_MAX,&out)&&out==0xDEADBEEFu);
+    assert(!codivera_lin_pid_parity_u32(1u,NULL));
     return 0;
 }

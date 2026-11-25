@@ -1,19 +1,13 @@
-# Codivera Family Guide
+# Functional guide
 
-Project focus: Checksums, error correction, wire formats and protocol codecs.
+Codivera groups small deterministic operations used by embedded protocols and binary data paths:
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+- **Binary-coded decimal:** validation, digit access, arithmetic, conversion, and formatting.
+- **Checksums and coding:** CRC-related helpers, incremental checksum adjustment, majority decoding, complement codes, and line-code checks.
+- **Protocol timing and framing:** CAN/CAN-FD, LIN, IEEE 802.15.4, LoRa, Modbus, USB, BLE, I²C, and 1-Wire calculations.
+- **Network addressing and sequence arithmetic:** IPv4 classification and range helpers, TCP sequence spans, GNSS time-of-week operations, and MQTT lengths.
+- **Byte and field serialization:** endian-aware loads/stores and fixed-width packing.
+- **Audio and color conversion:** A-law/μ-law operations, RGB565, and RGB-to-HSV/HSL conversion.
+- **Text and framing overhead:** COBS, SLIP, escape counts, and run-length checks.
 
-## Catalog families
-
-- `bit_operations_and_coding`: 1 candidate package(s).
-- `bounded_integer_and_overflow`: 1 candidate package(s).
-- `feedback_and_limits`: 1 candidate package(s).
-- `filters_and_measurements`: 1 candidate package(s).
-- `general_helpers`: 35 candidate package(s).
-- `vectors_shapes_and_intersections`: 1 candidate package(s).
-- `wire_and_binary`: 59 candidate package(s).
-
-## Readiness
-
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+The categories describe use cases, not shared implementation dependencies. Each operation has its own public header; see the [API reference](API_REFERENCE.md) for declarations and the documented detail available per header. The complete mathematical contract is not yet uniformly documented for every function.

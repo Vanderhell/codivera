@@ -1,4 +1,4 @@
-#include "pc_complement_code_validate_u32.h"
+#include <codivera/complement_code_validate_u32.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -24,13 +24,13 @@ int main(void)
     uint32_t value, bit, i;
     for (value = 0u; value <= UINT32_C(65535); ++value) {
         const uint32_t word = value | ((value ^ UINT32_C(0xFFFF)) << 16u);
-        if (!pc_complement_code_validate_u32(word)) return 1;
+        if (!codivera_complement_code_validate_u32(word)) return 1;
         for (bit = 0u; bit < 32u; ++bit)
-            if (pc_complement_code_validate_u32(word ^ (UINT32_C(1) << bit))) return 2;
+            if (codivera_complement_code_validate_u32(word ^ (UINT32_C(1) << bit))) return 2;
     }
     for (i = 0u; i < UINT32_C(1000000); ++i) {
         const uint32_t word = next_u32();
-        if (pc_complement_code_validate_u32(word) != (oracle(word) != 0)) return 3;
+        if (codivera_complement_code_validate_u32(word) != (oracle(word) != 0)) return 3;
     }
     puts("PASS 3,162,688 complement-code validation checks");
     return 0;

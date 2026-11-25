@@ -1,17 +1,32 @@
-# Codivera Audit register
+# Codivera audit register
 
-## Scope and current evidence
+## Scope and status
 
-- Project scope: Checksums, error correction, wire formats and protocol codecs.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 95.
-- Candidate package assignments: 99; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 79.
-- Direct-call scan: 78 root-test source, 87 preserved module-test source, 8 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+The public install tree contains 96 callable APIs in 97 self-contained headers (the extra header defines the public `codivera_cpx_q` value type). The implementation tree has 96 translation units. Public function symbols use the `codivera_` namespace. The legacy `pc_` entry points are not installed or exported by the product target.
 
-## Remaining audit work
+The migration preserved production function bodies while moving the APIs to descriptive source and header paths. No production algorithm change is intended. APIs retaining the `_experiment` suffix are not presented as fully validated primitives because their status has not been independently cleared.
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 8 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+## Test evidence
+
+- All 96 callable symbols have a located direct call in the combined maintained and preserved module test-source inventory.
+- Eight newly added direct test programs cover APIs that lacked a call in both prior test groups.
+- GCC 16.1.0, strict-warning Debug and Release build and CTest: **274/274 PASS** in each configuration on the namespaced source tree.
+- MSVC 19.42.34444.0, strict-warning Debug and Release: **272/272 PASS** in each configuration. The compiler does not support the optional `__int128` oracle test, so those two GCC-only CTest entries are omitted.
+- Installed CMake package consumer: **1/1 PASS** with GCC 16.1.0, Release, after installing to a temporary prefix and using the exported `Codivera::Codivera` target.
+- CMake compiles each public C header independently and one C++98 translation unit including all 97 public headers.
+- The build also compiles preserved module implementation sources and runs their preserved test programs against the namespaced product library.
+- Release, Clang, sanitizer, installed-package, remote CI, and hardware results are recorded only after execution in `TESTING.md`.
+
+Direct-call inventory proves a function call is present; it does not by itself establish independent oracle quality, complete semantic coverage, or code coverage. Those remain separate review requirements.
+
+## Open work
+
+- Review every API contract against implementation, original oracle, edge cases, and error behavior; the current header index is not a substitute for that audit.
+- Complete and record GCC/Clang Debug and Release, ASan/UBSan, and the updated remote CI matrix.
+- Verify installation and external package consumption; do not infer this from an in-tree build.
+- Finish ownership reconciliation and preserved-oracle accounting against the internal master inventory.
+- Hardware-level per-API execution and isolated footprint measurements remain pending unless newly recorded in `PERFORMANCE.md`.
+
+## Defects
+
+No production correctness defect has been confirmed in this productization pass. The strict GCC build initially rejected an optional `__int128` test oracle under `-Wpedantic -Werror`; CMake now suppresses only the pedantic diagnostic for test targets whose oracle explicitly uses that extension. Production targets retain strict ISO C99 warnings. This was a test/build configuration defect, not a production algorithm defect.

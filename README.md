@@ -2,29 +2,55 @@
 
 # Codivera
 
-Binary checksums, error-correction codes, wire formats, and protocol codecs.
+Codivera is a modular C99 library of small binary, checksum, error-correction, protocol, and data-conversion operations for embedded and systems software.
 
-## Capabilities
+## What it provides
 
-The library provides independent C functions for the operations represented by its public headers. Functions are intended for deterministic use in embedded and systems code; consult the API reference for exact mathematical definitions, ranges, and failure behavior.
+- 96 independently callable operations across binary-coded decimal, checksums/coding, protocol timing and framing, byte packing, network helpers, audio conversion, and color conversion.
+- Separate implementation translation units for selective linking.
+- Deterministic, caller-owned interfaces without required heap allocation, operating-system services, or external libraries.
+- Fixed-width integer inputs and outputs where appropriate; exact types and ranges are described in each public header.
 
-- C99 implementation with caller-owned inputs, outputs, and state
-- Separate source translation units for selective integration
-- No required operating-system service or dynamic allocation
+The library targets ISO C99. GCC and Clang strict-warning builds and MSVC builds are exercised by CI. Compiler and sanitizer status is reported in [Testing](docs/TESTING.md); it is not implied by the API count.
 
-## Build and test
+## Quick start
 
-```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
+```c
+#include <stdbool.h>
+#include <stdint.h>
+#include <codivera/bcd_add_u32.h>
+
+int main(void)
+{
+    uint32_t sum = 0;
+    if (!codivera_bcd_add_u32(0x12u, 0x34u, &sum)) {
+        return 1;
+    }
+    return sum == 0x46u ? 0 : 2;
+}
 ```
 
-For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
+Always check the return value and follow the exact input and output contract in the selected header.
 
-## Validation status
+## CMake integration
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/codivera/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
+The standalone build:
+
+```sh
+cmake -S . -B build -DCODIVERA_BUILD_TESTS=ON -DCODIVERA_STRICT_WARNINGS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Consumers may use `add_subdirectory()` and link `Codivera::Codivera`. For installation, build and install the project, then use `find_package(Codivera CONFIG REQUIRED)` and link the same target.
+
+## Direct source integration
+
+Include `include/` and compile the selected operation’s `src/<operation>.c` file. This keeps unused operations out of small firmware builds. Build the selected source set with the intended compiler to detect any implementation dependencies.
+
+## Validation and limits
+
+The current product tree has direct-call test-source inventory for all 96 public functions, with 274 CTest entries passing in the recorded GCC 16.1.0 strict Debug run. This count includes public-header compile tests and preserved module oracle tests; it is not a claim of complete semantic review or 100% code coverage. Current ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-operation cycles and isolated library flash/RAM/stack have **NOT BEEN MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
 
 ## Documentation
 

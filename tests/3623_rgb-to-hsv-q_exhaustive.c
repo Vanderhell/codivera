@@ -1,7 +1,7 @@
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "pc_rgb_to_hsv_q.h"
+#include <codivera/rgb_to_hsv_q.h>
 
 static uint32_t re(uint32_t n, uint32_t d)
 {
@@ -12,9 +12,9 @@ static uint32_t re(uint32_t n, uint32_t d)
 int main(void)
 {
     uint32_t r,g,b;
-    pc_hsv_q16_t x, before={11u,22u,33u};
-    assert(!pc_rgb_to_hsv_q(0,0,0,0));
-    assert(pc_rgb_to_hsv_q(0,0,0,&before));
+    codivera_hsv_q16_t x, before={11u,22u,33u};
+    assert(!codivera_rgb_to_hsv_q(0,0,0,0));
+    assert(codivera_rgb_to_hsv_q(0,0,0,&before));
     for (r=0;r<256;r++) for(g=0;g<256;g++) for(b=0;b<256;b++) {
         uint32_t hi=r,lo=r,d,n,h=0;
         if(g>hi) hi=g;
@@ -28,7 +28,7 @@ int main(void)
             else n=4*d+r-g;
             h=re(n*65536u,6*d)%65536u;
         }
-        assert(pc_rgb_to_hsv_q((uint8_t)r,(uint8_t)g,(uint8_t)b,&x));
+        assert(codivera_rgb_to_hsv_q((uint8_t)r,(uint8_t)g,(uint8_t)b,&x));
         assert(x.hue_turns_q16==h);
         assert(x.saturation_q16==(hi?re(d*65536u,hi):0));
         assert(x.value_q16==re(hi*65536u,255));

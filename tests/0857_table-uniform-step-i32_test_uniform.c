@@ -1,7 +1,7 @@
 #include <stddef.h>
-#include "pc_table_uniform_step_i32.h"
+#include <codivera/table_uniform_step_i32.h>
 #include <assert.h>
-#ifdef PC_EMBEDDED_TEST
+#ifdef CODIVERA_EMBEDDED_TEST
 #define TABLE_RANDOM_CASES 1000u
 #else
 #define TABLE_RANDOM_CASES 100000u
@@ -55,7 +55,7 @@ int main(void)
             for (i = 0u; i < n; ++i) { a[i] = (int32_t)(x % 7u) - 3; x /= 7u; }
             valid = oracle(a, n, &expected);
             got = 999u;
-            assert(pc_table_uniform_step_i32(a, n, &got) == valid);
+            assert(codivera_table_uniform_step_i32(a, n, &got) == valid);
             if (valid) assert(got == expected); else assert(got == 999u);
             ++tested;
         }
@@ -66,7 +66,7 @@ int main(void)
         for (j = 0u; j < len; ++j) a[j] = from_bits(next_u32());
         qsort(a, len, sizeof(a[0]), compare_i32);
         valid = oracle(a, len, &expected);
-        assert(pc_table_uniform_step_i32(a, len, &got) == valid);
+        assert(codivera_table_uniform_step_i32(a, len, &got) == valid);
         if (valid) assert(got == expected);
     }
     for (i = 0u; i < TABLE_RANDOM_CASES; ++i) {
@@ -75,7 +75,7 @@ int main(void)
         for (j = 0u; j < len; ++j) a[j] = from_bits(next_u32());
         valid = oracle(a, len, &expected);
         got = 777u;
-        assert(pc_table_uniform_step_i32(a, len, &got) == valid);
+        assert(codivera_table_uniform_step_i32(a, len, &got) == valid);
         if (valid) assert(got == expected); else assert(got == 777u);
     }
     {
@@ -84,20 +84,20 @@ int main(void)
         static const int32_t uniform[] = {-10, -5, 0, 5, 10};
         static const int32_t nonuniform[] = {-10, -5, 1, 6};
         static const int32_t descending[] = {0, -1};
-        assert(pc_table_uniform_step_i32(full, 2u, &got) && got == UINT32_MAX);
-        assert(pc_table_uniform_step_i32(constant, 4u, &got) && got == 0u);
-        assert(pc_table_uniform_step_i32(uniform, 5u, &got) && got == 5u);
+        assert(codivera_table_uniform_step_i32(full, 2u, &got) && got == UINT32_MAX);
+        assert(codivera_table_uniform_step_i32(constant, 4u, &got) && got == 0u);
+        assert(codivera_table_uniform_step_i32(uniform, 5u, &got) && got == 5u);
         got = 777u;
-        assert(!pc_table_uniform_step_i32(nonuniform, 4u, &got) && got == 777u);
-        assert(!pc_table_uniform_step_i32(descending, 2u, &got) && got == 777u);
-        assert(!pc_table_uniform_step_i32(uniform, 1u, &got) && got == 777u);
-        assert(!pc_table_uniform_step_i32(NULL, 2u, &got) && got == 777u);
-        assert(!pc_table_uniform_step_i32(uniform, 5u, NULL));
+        assert(!codivera_table_uniform_step_i32(nonuniform, 4u, &got) && got == 777u);
+        assert(!codivera_table_uniform_step_i32(descending, 2u, &got) && got == 777u);
+        assert(!codivera_table_uniform_step_i32(uniform, 1u, &got) && got == 777u);
+        assert(!codivera_table_uniform_step_i32(NULL, 2u, &got) && got == 777u);
+        assert(!codivera_table_uniform_step_i32(uniform, 5u, NULL));
     }
     {
         size_t k;
         for (k = 0u; k < 128u; ++k) a[k] = (int32_t)k;
-        assert(pc_table_uniform_step_i32(a, 128u, &got) && got == 1u);
+        assert(codivera_table_uniform_step_i32(a, 128u, &got) && got == 1u);
     }
     printf("uniform spacing tests passed: exhaustive=%lu, embedded seeded=%u\n", (unsigned long)tested, (unsigned)(2u * TABLE_RANDOM_CASES));
     return 0;

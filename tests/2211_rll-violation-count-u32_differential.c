@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "pc_rll_violation_count_u32.h"
+#include <codivera/rll_violation_count_u32.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -39,7 +39,7 @@ static uint8_t reference_count(uint32_t word, uint32_t d, uint32_t k)
 static int check(uint32_t word, uint32_t d, uint32_t k)
 {
     uint8_t actual = UINT8_C(255);
-    if (!pc_rll_violation_count_u32(word, d, k, &actual)) {
+    if (!codivera_rll_violation_count_u32(word, d, k, &actual)) {
         return 0;
     }
     return actual == reference_count(word, d, k);
@@ -73,11 +73,11 @@ int main(void)
 
     {
         uint8_t unchanged = UINT8_C(77);
-        if (pc_rll_violation_count_u32(UINT32_MAX, 3u, 3u, &unchanged) ||
+        if (codivera_rll_violation_count_u32(UINT32_MAX, 3u, 3u, &unchanged) ||
             unchanged != UINT8_C(77)) {
             return 3;
         }
-        if (pc_rll_violation_count_u32(0u, 0u, 1u, NULL)) {
+        if (codivera_rll_violation_count_u32(0u, 0u, 1u, NULL)) {
             return 4;
         }
         if (!check(UINT32_MAX, 0u, 1u) || !check(0u, 0u, 1u) ||

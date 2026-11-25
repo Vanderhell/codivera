@@ -1,0 +1,7 @@
+#ifndef CODIVERA_LEGACY_CHECKSUM_INCREMENTAL_DELTA_U32_H
+#define CODIVERA_LEGACY_CHECKSUM_INCREMENTAL_DELTA_U32_H
+
+#include <codivera/checksum_incremental_delta_u32.h>
+#define pc_checksum_incremental_delta_u32 codivera_checksum_incremental_delta_u32
+
+#endif /* CODIVERA_LEGACY_CHECKSUM_INCREMENTAL_DELTA_U32_H */

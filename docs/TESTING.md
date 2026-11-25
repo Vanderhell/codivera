@@ -1,34 +1,31 @@
-# Codivera Testing
+# Testing Codivera
 
-## Reproduce the strict C99 host checks
+## Local strict C99 build
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
+cmake -S . -B build -DCODIVERA_BUILD_TESTS=ON -DCODIVERA_BUILD_ARCHIVED_MODULE_TESTS=ON -DCODIVERA_BUILD_MODULE_SOURCE_CHECKS=ON -DCODIVERA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Checks remain active: CMake undefines `NDEBUG` for test targets (`-UNDEBUG` or `/UNDEBUG`). GCC/Clang test oracles that explicitly require `__int128` receive only `-Wno-pedantic`; production remains `-Wall -Wextra -Wpedantic -Werror` in strict mode. CMake enables these oracles when the compiler supports the extension.
 
-- GCC 16.1.0 Debug/Release: PASS (168 / 168 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (168 / 168 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 79.
-- Direct-call inventory: 78/95 names occur in root CTest source files; 87 have a direct call in preserved module test sources; 8 have no located direct call.
+## Recorded validation
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+- GCC 16.1.0, Windows x64, Ninja, Debug, strict warnings, preserved module implementations and tests enabled: **274/274 CTest PASS** (2026-11-25).
+- GCC 16.1.0, Windows x64, Ninja, Release, strict warnings, preserved module implementations and tests enabled: **274/274 CTest PASS** (2026-11-25).
+- MSVC 19.42.34444.0, Debug and Release, strict warnings: **272/272 PASS** in each configuration. Two tests using the optional `__int128` oracle are unavailable in MSVC and are not silently counted as passing.
+- GCC installed CMake package consumer, Release: **1/1 PASS** after staged installation.
+- Clang, ASan, UBSan, and updated remote workflow: pending current-tree execution.
+- CTest includes independent compile/link checks for each of the 97 public headers and a C++98 translation unit that includes all public headers.
+- The API reference generator locates direct calls in maintained tests and preserved module test sources. This is only a source-level inventory; test quality and mathematical oracle independence require separate review.
 
-## ESP32-S3 evidence
+## Test suites and API coverage
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
+There are 96 callable public APIs. Eight added direct test files cover CAN-FD DLC conversion, GNSS time-of-week operations, IEEE 802.15.4 timing operations, and LoRa data-rate/payload operations. CMake registers all maintained test programs and, when requested, migrated preserved module tests. To inspect the complete per-symbol call inventory, regenerate `docs/API_REFERENCE.md` with `python tools/generate_api_reference.py`.
 
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `CODIVERA_ALL78_PASS` — 78 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+The preserved module test sources are executed as configure-time snapshots that rewrite old test includes and calls to the current product namespace. Original archived module files remain unchanged. Tests requiring compiler-specific wide integer support are optional only where the compiler lacks that extension.
+
+## Hardware
+
+Current-source ESP32-S3 API-level validation: **HW NOT VERIFIED**. No per-API hardware marker, cycle measurements, or isolated memory measurements are claimed by the current validation record. Historical suite records are not current-revision API validation.

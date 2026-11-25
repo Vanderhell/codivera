@@ -1,4 +1,4 @@
-#include "pc_lin_checksum_classic_u32.h"
+#include <codivera/lin_checksum_classic_u32.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -29,28 +29,28 @@ int main(void)
     size_t n, i;
 
     { const uint8_t v[] = {0x4Au,0x55u,0x93u,0xE5u};
-      assert(pc_lin_checksum_classic_u32(v,4u,&out) && out == 0xE6u); }
+      assert(codivera_lin_checksum_classic_u32(v,4u,&out) && out == 0xE6u); }
     out = 0x12345678u;
-    assert(!pc_lin_checksum_classic_u32(NULL,1u,&out) && out == 0x12345678u);
-    assert(!pc_lin_checksum_classic_u32(data,0u,&out) && out == 0x12345678u);
-    assert(!pc_lin_checksum_classic_u32(data,9u,&out) && out == 0x12345678u);
-    assert(!pc_lin_checksum_classic_u32(data,1u,NULL));
+    assert(!codivera_lin_checksum_classic_u32(NULL,1u,&out) && out == 0x12345678u);
+    assert(!codivera_lin_checksum_classic_u32(data,0u,&out) && out == 0x12345678u);
+    assert(!codivera_lin_checksum_classic_u32(data,9u,&out) && out == 0x12345678u);
+    assert(!codivera_lin_checksum_classic_u32(data,1u,NULL));
 
     for (i = 0u; i < 256u; ++i) {
         data[0] = (uint8_t)i;
-        assert(pc_lin_checksum_classic_u32(data,1u,&out));
+        assert(codivera_lin_checksum_classic_u32(data,1u,&out));
         assert(out == oracle(data,1u));
     }
     for (i = 0u; i < 65536u; ++i) {
         data[0] = (uint8_t)i; data[1] = (uint8_t)(i >> 8u);
-        assert(pc_lin_checksum_classic_u32(data,2u,&out));
+        assert(codivera_lin_checksum_classic_u32(data,2u,&out));
         assert(out == oracle(data,2u));
     }
     for (i = 0u; i < 1000000u; ++i) {
         uint32_t r = next_u32();
         n = (size_t)(r % 8u) + 1u;
         for (size_t j = 0u; j < n; ++j) data[j] = (uint8_t)next_u32();
-        assert(pc_lin_checksum_classic_u32(data,n,&out));
+        assert(codivera_lin_checksum_classic_u32(data,n,&out));
         assert(out == oracle(data,n));
     }
     return 0;

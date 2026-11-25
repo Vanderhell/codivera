@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-bool pc_onewire_rom_validate_u32(uint32_t rom_low, uint32_t rom_high);
+bool codivera_onewire_rom_validate_u32(uint32_t rom_low, uint32_t rom_high);
 
 static uint8_t reflect8(uint8_t value)
 {
@@ -44,14 +44,14 @@ int main(void)
     for (i = 0u; i < 65536u; ++i) {
         uint32_t lo = (uint32_t)i | UINT32_C(0x28000000);
         uint32_t hi = UINT32_C(0x12345678);
-        assert(pc_onewire_rom_validate_u32(lo, hi) == oracle(lo, hi));
+        assert(codivera_onewire_rom_validate_u32(lo, hi) == oracle(lo, hi));
     }
     /* Deterministic full-width differential. */
     for (i = 0u; i < 1000000u; ++i) {
         uint32_t lo, hi;
         seed = seed * UINT32_C(1664525) + UINT32_C(1013904223); lo = seed;
         seed = seed * UINT32_C(1664525) + UINT32_C(1013904223); hi = seed;
-        assert(pc_onewire_rom_validate_u32(lo, hi) == oracle(lo, hi));
+        assert(codivera_onewire_rom_validate_u32(lo, hi) == oracle(lo, hi));
     }
     /* Every byte sequence constructed with its actual CRC is accepted. */
     for (i = 0u; i < 256u; ++i) {
@@ -62,8 +62,8 @@ int main(void)
         for (j = 0u; j < 4u; ++j) crc = oracle_step(crc, (uint8_t)(lo >> (8u*j)));
         for (j = 0u; j < 3u; ++j) crc = oracle_step(crc, (uint8_t)(hi >> (8u*j)));
         hi = (hi & UINT32_C(0x00FFFFFF)) | ((uint32_t)crc << 24u);
-        assert(pc_onewire_rom_validate_u32(lo, hi));
-        assert(!pc_onewire_rom_validate_u32(lo, hi ^ UINT32_C(0x01000000)));
+        assert(codivera_onewire_rom_validate_u32(lo, hi));
+        assert(!codivera_onewire_rom_validate_u32(lo, hi ^ UINT32_C(0x01000000)));
     }
     return 0;
 }

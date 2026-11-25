@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "pc_load_le24_u32.h"
+#include <codivera/load_le24_u32.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -18,13 +18,13 @@ int main(void)
         bytes[1] = (uint8_t)(value >> 8);
         bytes[2] = (uint8_t)(value >> 16);
         bytes[3] = UINT8_C(0xA5);
-        if (!pc_load_le24_u32(bytes, 3u, &result) || result != oracle(bytes[0], bytes[1], bytes[2])) return 1;
-        if (!pc_load_le24_u32(bytes, 4u, &result) || result != value) return 2;
+        if (!codivera_load_le24_u32(bytes, 3u, &result) || result != oracle(bytes[0], bytes[1], bytes[2])) return 1;
+        if (!codivera_load_le24_u32(bytes, 4u, &result) || result != value) return 2;
     }
     result = UINT32_C(0xDEADBEEF);
-    if (pc_load_le24_u32(bytes, 2u, &result) || result != UINT32_C(0xDEADBEEF)) return 3;
-    if (pc_load_le24_u32(NULL, 3u, &result) || result != UINT32_C(0xDEADBEEF)) return 4;
-    if (pc_load_le24_u32(bytes, 3u, NULL)) return 5;
+    if (codivera_load_le24_u32(bytes, 2u, &result) || result != UINT32_C(0xDEADBEEF)) return 3;
+    if (codivera_load_le24_u32(NULL, 3u, &result) || result != UINT32_C(0xDEADBEEF)) return 4;
+    if (codivera_load_le24_u32(bytes, 3u, NULL)) return 5;
     puts("PASS exhaustive 16,777,216 LE24 values at lengths 3 and 4");
     return 0;
 }

@@ -1,4 +1,4 @@
-#include "pc_mqtt_remaining_length_bytes_u32.h"
+#include <codivera/mqtt_remaining_length_bytes_u32.h>
 
 #include <stdint.h>
 
@@ -33,7 +33,7 @@ int main(void)
     uint8_t actual;
     uint32_t value;
     uint32_t exhaustive_limit = UINT32_C(268435455);
-#ifdef PC_EMBEDDED_TEST
+#ifdef CODIVERA_EMBEDDED_TEST
     /* Keep the MCU sweep representative; the full domain remains on host. */
     exhaustive_limit = UINT32_C(100000);
 #endif
@@ -41,19 +41,19 @@ int main(void)
     for (i = 0u; i < (uint32_t)(sizeof edges / sizeof edges[0]); ++i) {
         const int valid = edges[i] <= UINT32_C(268435455);
         actual = UINT8_C(0xA5);
-        if (pc_mqtt_remaining_length_bytes_u32(edges[i], &actual) != (valid != 0)) return 1;
+        if (codivera_mqtt_remaining_length_bytes_u32(edges[i], &actual) != (valid != 0)) return 1;
         if (valid && actual != oracle(edges[i])) return 2;
         if (!valid && actual != UINT8_C(0xA5)) return 3;
     }
-    if (pc_mqtt_remaining_length_bytes_u32(0u, 0) != false) return 4;
+    if (codivera_mqtt_remaining_length_bytes_u32(0u, 0) != false) return 4;
     for (value = 0u; value <= exhaustive_limit; ++value) {
         actual = UINT8_C(0xA5);
-        if (!pc_mqtt_remaining_length_bytes_u32(value, &actual) || actual != oracle(value)) return 5;
+        if (!codivera_mqtt_remaining_length_bytes_u32(value, &actual) || actual != oracle(value)) return 5;
     }
     for (i = 0u; i < UINT32_C(1000000); ++i) {
         value = next_u32() & UINT32_C(0x0FFFFFFF);
         actual = UINT8_C(0xA5);
-        if (!pc_mqtt_remaining_length_bytes_u32(value, &actual) || actual != oracle(value)) return 6;
+        if (!codivera_mqtt_remaining_length_bytes_u32(value, &actual) || actual != oracle(value)) return 6;
     }
     return 0;
 }

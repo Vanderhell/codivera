@@ -1,4 +1,4 @@
-#include "roundmath/pc_onewire_search_branch_u32.h"
+#include <codivera/onewire_search_branch_u32.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -21,7 +21,7 @@ int main(void)
             for (preferred = 0u; preferred <= 1u; ++preferred) {
                 uint32_t expected = 0xA5u, actual = expected;
                 bool expect_ok = oracle(id, complement, preferred, &expected);
-                bool actual_ok = pc_onewire_search_branch_u32(id, complement, preferred, &actual);
+                bool actual_ok = codivera_onewire_search_branch_u32(id, complement, preferred, &actual);
                 assert(actual_ok == expect_ok);
                 assert(actual == expected);
             }
@@ -29,19 +29,19 @@ int main(void)
     }
     for (id = 2u; id < 4u; ++id) {
         uint32_t actual = 0x5Au;
-        assert(!pc_onewire_search_branch_u32(id, 0u, 0u, &actual));
+        assert(!codivera_onewire_search_branch_u32(id, 0u, 0u, &actual));
         assert(actual == 0x5Au);
-        assert(!pc_onewire_search_branch_u32(0u, id, 0u, &actual));
+        assert(!codivera_onewire_search_branch_u32(0u, id, 0u, &actual));
         assert(actual == 0x5Au);
-        assert(!pc_onewire_search_branch_u32(0u, 1u, id, &actual));
+        assert(!codivera_onewire_search_branch_u32(0u, 1u, id, &actual));
         assert(actual == 0x5Au);
     }
     {
         uint32_t actual = 0x5Au;
-        assert(!pc_onewire_search_branch_u32(1u, 1u, 0u, &actual));
+        assert(!codivera_onewire_search_branch_u32(1u, 1u, 0u, &actual));
         assert(actual == 0x5Au);
     }
-    assert(!pc_onewire_search_branch_u32(1u, 1u, 0u, &(uint32_t){0u}));
-    assert(!pc_onewire_search_branch_u32(0u, 0u, 0u, NULL));
+    assert(!codivera_onewire_search_branch_u32(1u, 1u, 0u, &(uint32_t){0u}));
+    assert(!codivera_onewire_search_branch_u32(0u, 0u, 0u, NULL));
     return 0;
 }

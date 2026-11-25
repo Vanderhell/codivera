@@ -1,4 +1,4 @@
-#include "pc_lin_checksum_enhanced_u32.h"
+#include <codivera/lin_checksum_enhanced_u32.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -24,15 +24,15 @@ int main(void)
 {
     uint8_t data[8] = {0};
     uint32_t out = 77u;
-    assert(pc_lin_checksum_enhanced_u32(0xBFu,(const uint8_t[]){0x4Au,0x55u,0x93u,0xE5u},4u,&out) && out==0x27u);
-    assert(!pc_lin_checksum_enhanced_u32(0u,NULL,1u,&out) && out==0x27u);
-    assert(!pc_lin_checksum_enhanced_u32(0u,data,0u,&out) && out==0x27u);
-    assert(!pc_lin_checksum_enhanced_u32(0u,data,9u,&out) && out==0x27u);
-    assert(!pc_lin_checksum_enhanced_u32(0u,data,1u,NULL));
+    assert(codivera_lin_checksum_enhanced_u32(0xBFu,(const uint8_t[]){0x4Au,0x55u,0x93u,0xE5u},4u,&out) && out==0x27u);
+    assert(!codivera_lin_checksum_enhanced_u32(0u,NULL,1u,&out) && out==0x27u);
+    assert(!codivera_lin_checksum_enhanced_u32(0u,data,0u,&out) && out==0x27u);
+    assert(!codivera_lin_checksum_enhanced_u32(0u,data,9u,&out) && out==0x27u);
+    assert(!codivera_lin_checksum_enhanced_u32(0u,data,1u,NULL));
     for (unsigned pid=0u;pid<256u;++pid) {
         for (unsigned byte=0u;byte<256u;++byte) {
             data[0]=(uint8_t)byte;
-            assert(pc_lin_checksum_enhanced_u32((uint8_t)pid,data,1u,&out));
+            assert(codivera_lin_checksum_enhanced_u32((uint8_t)pid,data,1u,&out));
             assert(out==oracle((uint8_t)pid,data,1u));
         }
     }
@@ -40,7 +40,7 @@ int main(void)
         size_t n=(size_t)(next_u32()%8u)+1u;
         uint8_t pid=(uint8_t)next_u32();
         for(size_t j=0u;j<n;++j)data[j]=(uint8_t)next_u32();
-        assert(pc_lin_checksum_enhanced_u32(pid,data,n,&out));
+        assert(codivera_lin_checksum_enhanced_u32(pid,data,n,&out));
         assert(out==oracle(pid,data,n));
     }
     return 0;

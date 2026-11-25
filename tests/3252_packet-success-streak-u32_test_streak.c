@@ -1,4 +1,4 @@
-#include "pc_packet_success_streak_u32.h"
+#include <codivera/packet_success_streak_u32.h>
 
 #include <assert.h>
 #include <stdint.h>
@@ -18,29 +18,29 @@ int main(void)
     uint32_t value, state = UINT32_C(0x3252C0DE);
     uint32_t i;
     bool success;
-    assert(pc_packet_success_streak_u32(false, 0u) == 0u);
-    assert(pc_packet_success_streak_u32(false, UINT32_MAX) == 0u);
-    assert(pc_packet_success_streak_u32(true, 0u) == 1u);
-    assert(pc_packet_success_streak_u32(true, UINT32_MAX - 1u) == UINT32_MAX);
-    assert(pc_packet_success_streak_u32(true, UINT32_MAX) == UINT32_MAX);
+    assert(codivera_packet_success_streak_u32(false, 0u) == 0u);
+    assert(codivera_packet_success_streak_u32(false, UINT32_MAX) == 0u);
+    assert(codivera_packet_success_streak_u32(true, 0u) == 1u);
+    assert(codivera_packet_success_streak_u32(true, UINT32_MAX - 1u) == UINT32_MAX);
+    assert(codivera_packet_success_streak_u32(true, UINT32_MAX) == UINT32_MAX);
     for (value = 0u; value <= 65535u; ++value) {
-        assert(pc_packet_success_streak_u32(false, value) == 0u);
-        assert(pc_packet_success_streak_u32(true, value) == value + 1u);
+        assert(codivera_packet_success_streak_u32(false, value) == 0u);
+        assert(codivera_packet_success_streak_u32(true, value) == value + 1u);
     }
     for (i = 0u; i < 1000000u; ++i) {
         value = next_random(&state);
         success = (next_random(&state) & 1u) != 0u;
         if (success) {
             uint32_t expected = value == UINT32_MAX ? UINT32_MAX : value + 1u;
-            assert(pc_packet_success_streak_u32(success, value) == expected);
+            assert(codivera_packet_success_streak_u32(success, value) == expected);
         } else {
-            assert(pc_packet_success_streak_u32(success, value) == 0u);
+            assert(codivera_packet_success_streak_u32(success, value) == 0u);
         }
     }
     value = 0u;
-    for (i = 0u; i < 1000000u; ++i) value = pc_packet_success_streak_u32(true, value);
+    for (i = 0u; i < 1000000u; ++i) value = codivera_packet_success_streak_u32(true, value);
     assert(value == 1000000u);
-    value = pc_packet_success_streak_u32(false, value);
+    value = codivera_packet_success_streak_u32(false, value);
     assert(value == 0u);
     return 0;
 }

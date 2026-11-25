@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "pc_table_validate_monotonic_i32.h"
+#include <codivera/table_validate_monotonic_i32.h>
 #include <assert.h>
 #include <limits.h>
 #include <stdint.h>
@@ -31,7 +31,7 @@ int main(void)
         for (encoded = 0u; encoded < cases; ++encoded) {
             uint32_t x = encoded;
             for (i = 0u; i < n; ++i) { a[i] = (int32_t)(x % 5u) - 2; x /= 5u; }
-            assert(pc_table_validate_monotonic_i32(n == 0u ? NULL : a, n) == oracle(a, n));
+            assert(codivera_table_validate_monotonic_i32(n == 0u ? NULL : a, n) == oracle(a, n));
             ++tested;
         }
     }
@@ -39,18 +39,18 @@ int main(void)
         size_t j;
         n = next_u32() % 129u;
         for (j = 0u; j < n; ++j) a[j] = (int32_t)next_u32();
-        assert(pc_table_validate_monotonic_i32(n == 0u ? NULL : a, n) == oracle(a, n));
+        assert(codivera_table_validate_monotonic_i32(n == 0u ? NULL : a, n) == oracle(a, n));
     }
     {
         static const int32_t strict[] = {INT32_MIN, -1, 0, INT32_MAX};
         static const int32_t duplicate[] = {INT32_MIN, 0, 0, INT32_MAX};
         static const int32_t descending[] = {INT32_MIN, INT32_MAX, INT32_MAX - 1};
-        assert(pc_table_validate_monotonic_i32(strict, 4u));
-        assert(!pc_table_validate_monotonic_i32(duplicate, 4u));
-        assert(!pc_table_validate_monotonic_i32(descending, 3u));
+        assert(codivera_table_validate_monotonic_i32(strict, 4u));
+        assert(!codivera_table_validate_monotonic_i32(duplicate, 4u));
+        assert(!codivera_table_validate_monotonic_i32(descending, 3u));
     }
-    assert(pc_table_validate_monotonic_i32(NULL, 0u));
-    assert(!pc_table_validate_monotonic_i32(NULL, 1u));
+    assert(codivera_table_validate_monotonic_i32(NULL, 0u));
+    assert(!codivera_table_validate_monotonic_i32(NULL, 1u));
     printf("strict monotonic tests passed: exhaustive=%lu seeded=100000\n", (unsigned long)tested);
     return 0;
 }

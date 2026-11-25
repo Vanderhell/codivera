@@ -1,0 +1,7 @@
+#ifndef CODIVERA_LEGACY_PC_MQTT_REMAINING_LENGTH_BYTES_U32_H
+#define CODIVERA_LEGACY_PC_MQTT_REMAINING_LENGTH_BYTES_U32_H
+
+#include <codivera/mqtt_remaining_length_bytes_u32.h>
+#define pc_mqtt_remaining_length_bytes_u32 codivera_mqtt_remaining_length_bytes_u32
+
+#endif /* CODIVERA_LEGACY_PC_MQTT_REMAINING_LENGTH_BYTES_U32_H */

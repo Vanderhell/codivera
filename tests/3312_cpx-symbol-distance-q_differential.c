@@ -1,4 +1,4 @@
-#include "pc_cpx_symbol_distance_q.h"
+#include <codivera/cpx_symbol_distance_q.h>
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -50,8 +50,8 @@ int main(void)
                     const uint128_t x = dx < 0 ? (uint128_t)(-dx) : (uint128_t)dx;
                     const uint128_t y = dy < 0 ? (uint128_t)(-dy) : (uint128_t)dy;
                     const uint128_t sum = x*x + y*y;
-                    if (!pc_cpx_symbol_distance_q((pc_cpx_q){edge[i],edge[j]},
-                                                  (pc_cpx_q){edge[k],edge[m]}, &actual) ||
+                    if (!codivera_cpx_symbol_distance_q((codivera_cpx_q){edge[i],edge[j]},
+                                                  (codivera_cpx_q){edge[k],edge[m]}, &actual) ||
                         actual != oracle(sum)) return 1;
                 }
     for (i = 0u; i < 1000000u; ++i) {
@@ -63,7 +63,7 @@ int main(void)
         const int64_t dy = (int64_t)ai - bi;
         const uint128_t x = dx < 0 ? (uint128_t)(-dx) : (uint128_t)dx;
         const uint128_t y = dy < 0 ? (uint128_t)(-dy) : (uint128_t)dy;
-        if (!pc_cpx_symbol_distance_q((pc_cpx_q){ar,ai}, (pc_cpx_q){br,bi}, &actual) ||
+        if (!codivera_cpx_symbol_distance_q((codivera_cpx_q){ar,ai}, (codivera_cpx_q){br,bi}, &actual) ||
             actual != oracle(x*x + y*y)) return 2;
     }
     return 0;

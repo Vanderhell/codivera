@@ -1,0 +1,7 @@
+#ifndef CODIVERA_LEGACY_LORA_LOWDATARATE_FLAG_U32_H
+#define CODIVERA_LEGACY_LORA_LOWDATARATE_FLAG_U32_H
+
+#include <codivera/lora_lowdatarate_flag_u32.h>
+#define pc_lora_lowdatarate_flag_u32 codivera_lora_lowdatarate_flag_u32
+
+#endif /* CODIVERA_LEGACY_LORA_LOWDATARATE_FLAG_U32_H */

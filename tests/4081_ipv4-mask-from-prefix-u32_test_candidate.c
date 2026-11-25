@@ -1,4 +1,4 @@
-#include "pc_ipv4_mask_from_prefix_u32.h"
+#include <codivera/ipv4_mask_from_prefix_u32.h>
 
 #include <stddef.h>
 #include <stdint.h>
@@ -21,13 +21,13 @@ int main(void)
     for (prefix = 0u; prefix <= 255u; ++prefix) {
         mask = UINT32_C(0xA5A5A5A5);
         if (prefix <= 32u) {
-            if (!pc_ipv4_mask_from_prefix_u32((uint8_t)prefix, &mask)) return 1;
+            if (!codivera_ipv4_mask_from_prefix_u32((uint8_t)prefix, &mask)) return 1;
             if (mask != independent((uint8_t)prefix)) return 2;
-        } else if (pc_ipv4_mask_from_prefix_u32((uint8_t)prefix, &mask) ||
+        } else if (codivera_ipv4_mask_from_prefix_u32((uint8_t)prefix, &mask) ||
                    mask != UINT32_C(0xA5A5A5A5)) {
             return 3;
         }
     }
-    if (pc_ipv4_mask_from_prefix_u32(24u, NULL)) return 4;
+    if (codivera_ipv4_mask_from_prefix_u32(24u, NULL)) return 4;
     return 0;
 }

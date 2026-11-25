@@ -1,4 +1,4 @@
-#include "pc_can_bitrate_error_ppm_i32.h"
+#include <codivera/can_bitrate_error_ppm_i32.h>
 
 #include <assert.h>
 #include <limits.h>
@@ -20,22 +20,22 @@ int main(void)
     uint32_t a,n;
     uint32_t seed=UINT32_C(0xC01DF00D);
     unsigned long i;
-    assert(pc_can_bitrate_error_ppm_i32(500000u,500000u,&out)&&out==0);
-    assert(pc_can_bitrate_error_ppm_i32(501000u,500000u,&out)&&out==2000);
-    assert(pc_can_bitrate_error_ppm_i32(499000u,500000u,&out)&&out==-2000);
-    assert(pc_can_bitrate_error_ppm_i32(0u,1u,&out)&&out==-1000000);
-    out=77; assert(!pc_can_bitrate_error_ppm_i32(1u,0u,&out)&&out==77);
-    assert(!pc_can_bitrate_error_ppm_i32(1u,1u,NULL));
-    assert(!pc_can_bitrate_error_ppm_i32(UINT32_MAX,1u,&out)&&out==77);
-    assert(pc_can_bitrate_error_ppm_i32(0u,UINT32_MAX,&out)&&out==-1000000);
+    assert(codivera_can_bitrate_error_ppm_i32(500000u,500000u,&out)&&out==0);
+    assert(codivera_can_bitrate_error_ppm_i32(501000u,500000u,&out)&&out==2000);
+    assert(codivera_can_bitrate_error_ppm_i32(499000u,500000u,&out)&&out==-2000);
+    assert(codivera_can_bitrate_error_ppm_i32(0u,1u,&out)&&out==-1000000);
+    out=77; assert(!codivera_can_bitrate_error_ppm_i32(1u,0u,&out)&&out==77);
+    assert(!codivera_can_bitrate_error_ppm_i32(1u,1u,NULL));
+    assert(!codivera_can_bitrate_error_ppm_i32(UINT32_MAX,1u,&out)&&out==77);
+    assert(codivera_can_bitrate_error_ppm_i32(0u,UINT32_MAX,&out)&&out==-1000000);
     /* Exact half ties: +/- 0.5 ppm rounds to even zero. */
-    assert(pc_can_bitrate_error_ppm_i32(4000002u,4000000u,&out)&&out==0);
-    assert(pc_can_bitrate_error_ppm_i32(3999998u,4000000u,&out)&&out==0);
+    assert(codivera_can_bitrate_error_ppm_i32(4000002u,4000000u,&out)&&out==0);
+    assert(codivera_can_bitrate_error_ppm_i32(3999998u,4000000u,&out)&&out==0);
     out=77;
-    assert(!pc_can_bitrate_error_ppm_i32(UINT32_MAX,1u,&out)&&out==77);
+    assert(!codivera_can_bitrate_error_ppm_i32(UINT32_MAX,1u,&out)&&out==77);
     for(n=1u;n<=255u;++n) for(a=0u;a<=255u;++a) {
         int64_t expected=oracle(a,n); int32_t sentinel=456;
-        bool ok=pc_can_bitrate_error_ppm_i32(a,n,&sentinel);
+        bool ok=codivera_can_bitrate_error_ppm_i32(a,n,&sentinel);
         if(expected<INT32_MIN||expected>INT32_MAX) assert(!ok&&sentinel==456);
         else assert(ok&&sentinel==(int32_t)expected);
     }
@@ -44,7 +44,7 @@ int main(void)
         seed=seed*UINT32_C(1664525)+UINT32_C(1013904223); a=seed;
         seed=seed*UINT32_C(1664525)+UINT32_C(1013904223); n=(seed==0u)?1u:seed;
         expected=oracle(a,n); out=456;
-        ok=pc_can_bitrate_error_ppm_i32(a,n,&out);
+        ok=codivera_can_bitrate_error_ppm_i32(a,n,&out);
         if(expected<INT32_MIN||expected>INT32_MAX) assert(!ok&&out==456);
         else assert(ok&&out==(int32_t)expected);
     }

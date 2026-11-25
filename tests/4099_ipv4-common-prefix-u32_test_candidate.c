@@ -1,4 +1,4 @@
-#include "pc_ipv4_common_prefix_u32.h"
+#include <codivera/ipv4_common_prefix_u32.h>
 
 #include <stdint.h>
 
@@ -28,15 +28,15 @@ int main(void)
     for (a = 0u; a < 256u; ++a) {
         for (b = 0u; b < 256u; ++b) {
             uint8_t expected = oracle(a, b);
-            if (pc_ipv4_common_prefix_u32(a, b) != expected) return 1;
+            if (codivera_ipv4_common_prefix_u32(a, b) != expected) return 1;
         }
     }
-    if (pc_ipv4_common_prefix_u32(0u, 0u) != 32u ||
-        pc_ipv4_common_prefix_u32(0u, UINT32_MAX) != 0u ||
-        pc_ipv4_common_prefix_u32(UINT32_MAX, UINT32_MAX) != 32u) return 2;
+    if (codivera_ipv4_common_prefix_u32(0u, 0u) != 32u ||
+        codivera_ipv4_common_prefix_u32(0u, UINT32_MAX) != 0u ||
+        codivera_ipv4_common_prefix_u32(UINT32_MAX, UINT32_MAX) != 32u) return 2;
     for (i = 0u; i < UINT32_C(1000000); ++i) {
         a = next_u32(); b = next_u32();
-        if (pc_ipv4_common_prefix_u32(a, b) != oracle(a, b)) return 3;
+        if (codivera_ipv4_common_prefix_u32(a, b) != oracle(a, b)) return 3;
     }
     return 0;
 }

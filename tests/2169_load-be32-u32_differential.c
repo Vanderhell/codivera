@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "pc_load_be32_u32.h"
+#include <codivera/load_be32_u32.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -21,8 +21,8 @@ static int check(uint32_t value)
     uint32_t result = 0u;
     bytes[0]=(uint8_t)(value>>24); bytes[1]=(uint8_t)(value>>16);
     bytes[2]=(uint8_t)(value>>8); bytes[3]=(uint8_t)value; bytes[4]=UINT8_C(0xA5);
-    return pc_load_be32_u32(bytes,4u,&result) && result==oracle(bytes) &&
-           pc_load_be32_u32(bytes,5u,&result) && result==value;
+    return codivera_load_be32_u32(bytes,4u,&result) && result==oracle(bytes) &&
+           codivera_load_be32_u32(bytes,5u,&result) && result==value;
 }
 int main(void)
 {
@@ -35,9 +35,9 @@ int main(void)
         uint32_t v=(uint32_t)byte << (8u*(3u-lane)); if(!check(v))return 2;
     }
     for(i=0u;i<UINT32_C(1000000);++i)if(!check(next_u32()))return 3;
-    if(pc_load_be32_u32(NULL,4u,&result)||result!=UINT32_C(0xDEADBEEF))return 4;
-    if(pc_load_be32_u32((const uint8_t[]){1u,2u,3u},3u,&result)||result!=UINT32_C(0xDEADBEEF))return 5;
-    if(pc_load_be32_u32((const uint8_t[]){1u,2u,3u,4u},4u,NULL))return 6;
+    if(codivera_load_be32_u32(NULL,4u,&result)||result!=UINT32_C(0xDEADBEEF))return 4;
+    if(codivera_load_be32_u32((const uint8_t[]){1u,2u,3u},3u,&result)||result!=UINT32_C(0xDEADBEEF))return 5;
+    if(codivera_load_be32_u32((const uint8_t[]){1u,2u,3u,4u},4u,NULL))return 6;
     puts("PASS 1,001,031 BE32 oracle cases; invalid cases passed");
     return 0;
 }

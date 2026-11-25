@@ -1,4 +1,4 @@
-#include "pc_majority_decode5_u32.h"
+#include <codivera/majority_decode5_u32.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -36,13 +36,13 @@ int main(void)
             const uint32_t c = (pattern & 4u) ? mask : 0u;
             const uint32_t d = (pattern & 8u) ? mask : 0u;
             const uint32_t e = (pattern & 16u) ? mask : 0u;
-            if (pc_majority_decode5_u32(a,b,c,d,e) != oracle(a,b,c,d,e)) return 1;
+            if (codivera_majority_decode5_u32(a,b,c,d,e) != oracle(a,b,c,d,e)) return 1;
         }
     }
     for (i = 0u; i < UINT32_C(1000000); ++i) {
         const uint32_t a = next_u32(), b = next_u32(), c = next_u32();
         const uint32_t d = next_u32(), e = next_u32();
-        if (pc_majority_decode5_u32(a,b,c,d,e) != oracle(a,b,c,d,e)) return 2;
+        if (codivera_majority_decode5_u32(a,b,c,d,e) != oracle(a,b,c,d,e)) return 2;
     }
     puts("PASS 1,001,024 five-way majority checks");
     return 0;

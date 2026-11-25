@@ -1,0 +1,7 @@
+#ifndef CODIVERA_LEGACY_BCD_COMPARE_U32_H
+#define CODIVERA_LEGACY_BCD_COMPARE_U32_H
+
+#include <codivera/bcd_compare_u32.h>
+#define pc_bcd_compare_u32 codivera_bcd_compare_u32
+
+#endif /* CODIVERA_LEGACY_BCD_COMPARE_U32_H */

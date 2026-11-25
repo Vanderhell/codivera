@@ -1,4 +1,4 @@
-#include "pc_udp_checksum_span_u32.h"
+#include <codivera/udp_checksum_span_u32.h>
 
 #include <stddef.h>
 #include <stdint.h>
@@ -29,37 +29,37 @@ int main(void)
     static uint8_t too_big_v6[65536u] = {0u, 1u, 0u, 2u, 0u, 0u};
     uint32_t out = UINT32_C(0xdeadbeef);
 
-    CHECK(pc_udp_checksum_span_u32(4u, src4, dst4, segment, sizeof segment, &out));
+    CHECK(codivera_udp_checksum_span_u32(4u, src4, dst4, segment, sizeof segment, &out));
     CHECK(out == UINT32_C(0x8129));
     CHECK(segment[6u] == 0xabu && segment[7u] == 0xcdu);
-    CHECK(pc_udp_checksum_span_u32(6u, src6, dst6, segment, sizeof segment, &out));
+    CHECK(codivera_udp_checksum_span_u32(6u, src6, dst6, segment, sizeof segment, &out));
     CHECK(out == UINT32_C(0x11ec));
     CHECK(segment[6u] == 0xabu && segment[7u] == 0xcdu);
-    CHECK(pc_udp_checksum_span_u32(4u, src4, dst4, empty, sizeof empty, &out));
+    CHECK(codivera_udp_checksum_span_u32(4u, src4, dst4, empty, sizeof empty, &out));
     CHECK(out == UINT32_C(0x13a4));
-    CHECK(pc_udp_checksum_span_u32(4u, src4, dst4, zero_result,
+    CHECK(codivera_udp_checksum_span_u32(4u, src4, dst4, zero_result,
                                    sizeof zero_result, &out));
     CHECK(out == UINT32_C(0xffff));
 
     out = UINT32_C(0xdeadbeef);
-    CHECK(!pc_udp_checksum_span_u32(5u, src4, dst4, segment, sizeof segment, &out));
+    CHECK(!codivera_udp_checksum_span_u32(5u, src4, dst4, segment, sizeof segment, &out));
     CHECK(out == UINT32_C(0xdeadbeef));
-    CHECK(!pc_udp_checksum_span_u32(4u, src4, dst4, segment, 12u, &out));
+    CHECK(!codivera_udp_checksum_span_u32(4u, src4, dst4, segment, 12u, &out));
     CHECK(out == UINT32_C(0xdeadbeef));
-    CHECK(!pc_udp_checksum_span_u32(4u, src4, dst4, segment, 7u, &out));
+    CHECK(!codivera_udp_checksum_span_u32(4u, src4, dst4, segment, 7u, &out));
     CHECK(out == UINT32_C(0xdeadbeef));
-    CHECK(!pc_udp_checksum_span_u32(4u, src4, dst4, too_big_v4,
+    CHECK(!codivera_udp_checksum_span_u32(4u, src4, dst4, too_big_v4,
                                     sizeof too_big_v4, &out));
     CHECK(out == UINT32_C(0xdeadbeef));
-    CHECK(!pc_udp_checksum_span_u32(6u, src6, dst6, too_big_v6,
+    CHECK(!codivera_udp_checksum_span_u32(6u, src6, dst6, too_big_v6,
                                     sizeof too_big_v6, &out));
     CHECK(out == UINT32_C(0xdeadbeef));
-    CHECK(!pc_udp_checksum_span_u32(4u, NULL, dst4, segment, sizeof segment, &out));
+    CHECK(!codivera_udp_checksum_span_u32(4u, NULL, dst4, segment, sizeof segment, &out));
     CHECK(out == UINT32_C(0xdeadbeef));
-    CHECK(!pc_udp_checksum_span_u32(4u, src4, dst4, segment, sizeof segment, NULL));
+    CHECK(!codivera_udp_checksum_span_u32(4u, src4, dst4, segment, sizeof segment, NULL));
 
     segment[5] = 12u;
-    CHECK(!pc_udp_checksum_span_u32(4u, src4, dst4, segment, sizeof segment, &out));
+    CHECK(!codivera_udp_checksum_span_u32(4u, src4, dst4, segment, sizeof segment, &out));
     CHECK(out == UINT32_C(0xdeadbeef));
     return 0;
 }

@@ -1,4 +1,4 @@
-#include "pc_cpx_symbol_distance_q.h"
+#include <codivera/cpx_symbol_distance_q.h>
 #include <limits.h>
 #include <stddef.h>
 
@@ -7,17 +7,17 @@
 int main(void)
 {
     uint64_t distance = 99u;
-    CHECK(pc_cpx_symbol_distance_q((pc_cpx_q){0, 0},
-                                   (pc_cpx_q){3, 4}, &distance));
+    CHECK(codivera_cpx_symbol_distance_q((codivera_cpx_q){0, 0},
+                                   (codivera_cpx_q){3, 4}, &distance));
     CHECK(distance == 5u);
-    CHECK(pc_cpx_symbol_distance_q((pc_cpx_q){INT32_MIN, INT32_MIN},
-                                   (pc_cpx_q){INT32_MAX, INT32_MIN}, &distance));
+    CHECK(codivera_cpx_symbol_distance_q((codivera_cpx_q){INT32_MIN, INT32_MIN},
+                                   (codivera_cpx_q){INT32_MAX, INT32_MIN}, &distance));
     CHECK(distance == UINT64_C(4294967295));
-    CHECK(pc_cpx_symbol_distance_q((pc_cpx_q){INT32_MIN, INT32_MIN},
-                                   (pc_cpx_q){INT32_MAX, INT32_MAX}, &distance));
+    CHECK(codivera_cpx_symbol_distance_q((codivera_cpx_q){INT32_MIN, INT32_MIN},
+                                   (codivera_cpx_q){INT32_MAX, INT32_MAX}, &distance));
     CHECK(distance == UINT64_C(6074000999));
     distance = 99u;
-    CHECK(!pc_cpx_symbol_distance_q((pc_cpx_q){0, 0}, (pc_cpx_q){0, 0}, NULL));
+    CHECK(!codivera_cpx_symbol_distance_q((codivera_cpx_q){0, 0}, (codivera_cpx_q){0, 0}, NULL));
     CHECK(distance == 99u);
     return 0;
 }

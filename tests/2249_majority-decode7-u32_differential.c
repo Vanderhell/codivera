@@ -1,4 +1,4 @@
-#include "pc_majority_decode7_u32.h"
+#include <codivera/majority_decode7_u32.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -34,7 +34,7 @@ int main(void)
             uint32_t values[7];
             unsigned j;
             for (j = 0u; j < 7u; ++j) values[j] = (pattern & (1u << j)) ? mask : 0u;
-            if (pc_majority_decode7_u32(values[0],values[1],values[2],values[3],
+            if (codivera_majority_decode7_u32(values[0],values[1],values[2],values[3],
                                         values[4],values[5],values[6]) != oracle(values)) return 1;
         }
     }
@@ -42,7 +42,7 @@ int main(void)
         uint32_t values[7];
         unsigned j;
         for (j = 0u; j < 7u; ++j) values[j] = next_u32();
-        if (pc_majority_decode7_u32(values[0],values[1],values[2],values[3],
+        if (codivera_majority_decode7_u32(values[0],values[1],values[2],values[3],
                                     values[4],values[5],values[6]) != oracle(values)) return 2;
     }
     puts("PASS 1,004,096 seven-way majority checks");
