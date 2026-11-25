@@ -16,7 +16,8 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Chec
 - GCC 16.1.0, Windows x64, Ninja, Release, strict warnings, preserved module implementations and tests enabled: **274/274 CTest PASS** (2026-11-25).
 - MSVC 19.42.34444.0, Debug and Release, strict warnings: **272/272 PASS** in each configuration. Two tests using the optional `__int128` oracle are unavailable in MSVC and are not silently counted as passing.
 - GCC installed CMake package consumer, Release: **1/1 PASS** after staged installation.
-- Clang, ASan, UBSan, and updated remote workflow: pending current-tree execution.
+- The first remote workflow on commit `8d5ed5a` failed in test/build integration (missing direct `stddef.h` include in a preserved test and stale test-only compatibility mappings). These were fixed in the follow-up; the corrected final-commit workflow is pending.
+- Clang, ASan, UBSan, and the corrected remote workflow: pending current-commit verification.
 - CTest includes independent compile/link checks for each of the 97 public headers and a C++98 translation unit that includes all public headers.
 - The API reference generator locates direct calls in maintained tests and preserved module test sources. This is only a source-level inventory; test quality and mathematical oracle independence require separate review.
 
