@@ -15,18 +15,18 @@ The migration preserved production function bodies while moving the APIs to desc
 - Installed CMake package consumer: **1/1 PASS** with GCC 16.1.0, Release, after installing to a temporary prefix and using the exported `Codivera::Codivera` target.
 - CMake compiles each public C header independently and one C++98 translation unit including all 97 public headers.
 - The build also compiles preserved module implementation sources and runs their preserved test programs against the namespaced product library.
-- Release, Clang, sanitizer, installed-package, remote CI, and hardware results are recorded only after execution in `TESTING.md`.
+- Clang, sanitizer, installed-package, and remote CI evidence is recorded in `TESTING.md`.
 
 Direct-call inventory proves a function call is present; it does not by itself establish independent oracle quality, complete semantic coverage, or code coverage. Those remain separate review requirements.
 
 ## Open work
 
 - Review every API contract against implementation, original oracle, edge cases, and error behavior; the current header index is not a substitute for that audit.
-- Complete and record GCC/Clang Debug and Release, ASan/UBSan, and the updated remote CI matrix.
+- Complete the per-API contract/oracle review; build and sanitizer success do not replace this review.
 - Verify installation and external package consumption; do not infer this from an in-tree build.
 - Finish ownership reconciliation and preserved-oracle accounting against the internal master inventory.
 - Hardware-level per-API execution and isolated footprint measurements remain pending unless newly recorded in `PERFORMANCE.md`.
 
 ## Defects
 
-No production correctness defect has been confirmed in this productization pass. The first remote CI run exposed test-build portability issues that local Windows builds did not: one preserved oracle relied on a transitive declaration of `size_t`, and compatibility headers for the historical A/μ-law and UDP source snapshots did not yet map renamed headers/constants. The test snapshot generator now explicitly includes `<stddef.h>`, and the test-only compatibility headers map to the product headers. The optional `__int128` oracle receives only a pedantic-warning exception; production targets retain strict ISO C99 warnings. These were test/build integration defects, not production algorithm defects. The first remote run failed and the corrected run must be verified on its final commit.
+No production correctness defect has been confirmed in this productization pass. The first remote CI run exposed test-build portability issues that local Windows builds did not: one preserved oracle relied on a transitive declaration of `size_t`, and compatibility headers for the historical A/μ-law and UDP source snapshots did not yet map renamed headers/constants. The test snapshot generator now explicitly includes `<stddef.h>`, and the test-only compatibility headers map to the product headers. The optional `__int128` oracle receives only a pedantic-warning exception; production targets retain strict ISO C99 warnings. These were test/build integration defects, not production algorithm defects. The corrected commit `43de799` passed all 9/9 jobs in remote workflow [45673243871](https://github.com/Vanderhell/codivera/actions/runs/45673243871).
