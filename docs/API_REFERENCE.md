@@ -26,14 +26,14 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/bcd_add_u32.h`
 - Declaration: `bool codivera_bcd_add_u32(uint32_t a, uint32_t b, uint32_t *sum);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Add two packed eight-digit unsigned BCD values. Every nibble must be decimal; carry beyond digit seven is rejected. NULL output, invalid digits, or overflow returns false without changing *sum.
 - Direct test source(s): `../tests/0111_bcd-add-u32_test_basic.c`, `../tests/oracle/legacy_modules/0111_bcd-add-u32/tests/test_basic.c`, `../tests/package_consumer/main.c`
 
 ### `codivera_bcd_clamp_u32`
 
 - Header: `include/codivera/bcd_clamp_u32.h`
 - Declaration: `bool codivera_bcd_clamp_u32(uint32_t value, uint32_t lower, uint32_t upper, uint32_t *result);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Clamp packed eight-digit unsigned BCD value to inclusive [lower, upper]. All three values must contain only decimal nibbles and lower <= upper. NULL output or invalid input returns false without modifying *result.
 - Direct test source(s): `../tests/2028_bcd-clamp-u32_test_c.c`, `../tests/oracle/legacy_modules/2028_bcd-clamp-u32/tests/test_c.c`
 
 ### `codivera_bcd_compare_u32`
@@ -54,7 +54,7 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/bcd_decode_u32.h`
 - Declaration: `bool codivera_bcd_decode_u32(uint32_t packed_bcd, uint32_t *value);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Decode eight packed decimal nibbles, low nibble first, into an integer in 0..99,999,999. NULL output or any nibble above 9 returns false without changing *value.
 - Direct test source(s): `../tests/2021_bcd-validate-u32_test_c.c`, `../tests/2028_bcd-clamp-u32_test_c.c`, `../tests/oracle/legacy_modules/0110_bcd-decode-u32/tests/test_basic.c`, `../tests/oracle/legacy_modules/2021_bcd-validate-u32/tests/test_c.c`, `../tests/oracle/legacy_modules/2028_bcd-clamp-u32/tests/test_c.c`
 
 ### `codivera_bcd_digit_count_u32`
@@ -75,7 +75,7 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/bcd_encode_u32.h`
 - Declaration: `bool codivera_bcd_encode_u32(uint32_t value, uint32_t *packed_bcd);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Encode an integer in 0..99,999,999 as eight packed decimal nibbles, with the least-significant decimal digit in the low nibble. NULL output or an out-of-range value returns false without changing *packed_bcd.
 - Direct test source(s): `../tests/0109_bcd-encode-u32_test_basic.c`, `../tests/2025_bcd-inc-u32_test_c.c`, `../tests/2026_bcd-dec-u32_test_c.c`, `../tests/2028_bcd-clamp-u32_test_c.c`, `../tests/oracle/legacy_modules/0109_bcd-encode-u32/tests/test_basic.c`, `../tests/oracle/legacy_modules/0110_bcd-decode-u32/tests/test_basic.c`, `../tests/oracle/legacy_modules/2025_bcd-inc-u32/tests/test_c.c`, `../tests/oracle/legacy_modules/2026_bcd-dec-u32/tests/test_c.c`, `../tests/oracle/legacy_modules/2028_bcd-clamp-u32/tests/test_c.c`
 
 ### `codivera_bcd_get_digit_u32`
@@ -103,7 +103,7 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/bcd_sub_u32.h`
 - Declaration: `bool codivera_bcd_sub_u32(uint32_t a, uint32_t b, uint32_t *difference);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Subtract packed eight-digit unsigned BCD values a - b. Every nibble must be decimal and the result must be nonnegative. NULL output, invalid digits, or final borrow returns false without changing *difference.
 - Direct test source(s): `../tests/0112_bcd-sub-u32_test_basic.c`, `../tests/oracle/legacy_modules/0112_bcd-sub-u32/tests/test_basic.c`
 
 ### `codivera_bcd_to_ascii_pair_u32`

@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+/* Add two packed eight-digit unsigned BCD values. Every nibble must be
+ * decimal; carry beyond digit seven is rejected. NULL output, invalid digits,
+ * or overflow returns false without changing *sum. */
 bool codivera_bcd_add_u32(uint32_t a, uint32_t b, uint32_t *sum);
 
 #ifdef __cplusplus

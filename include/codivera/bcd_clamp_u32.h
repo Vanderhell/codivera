@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+/* Clamp packed eight-digit unsigned BCD value to inclusive [lower, upper].
+ * All three values must contain only decimal nibbles and lower <= upper.
+ * NULL output or invalid input returns false without modifying *result. */
 bool codivera_bcd_clamp_u32(uint32_t value, uint32_t lower, uint32_t upper, uint32_t *result);
 
 #ifdef __cplusplus

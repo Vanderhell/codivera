@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+/* Subtract packed eight-digit unsigned BCD values a - b. Every nibble must
+ * be decimal and the result must be nonnegative. NULL output, invalid digits,
+ * or final borrow returns false without changing *difference. */
 bool codivera_bcd_sub_u32(uint32_t a, uint32_t b, uint32_t *difference);
 
 #ifdef __cplusplus
