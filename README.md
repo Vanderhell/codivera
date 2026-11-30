@@ -50,7 +50,7 @@ Include `include/` and compile the selected operation’s `src/<operation>.c` fi
 
 ## Validation and limits
 
-The current product tree has direct-call test-source inventory for all 96 public functions. GCC Debug/Release each passed 274/274 CTest entries; MSVC Debug/Release each passed 272/272 (the compiler does not support two optional wide-integer oracle entries). GitHub Actions passed 9/9 jobs on commit `43de799`, including Clang, ASan, UBSan, MSVC, and the installed package consumer. These results are not a claim of complete semantic review or 100% code coverage. ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-operation cycles and isolated library flash/RAM/stack have **NOT BEEN MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
+The current product tree has direct-call test-source inventory for all 96 public functions. After moving preserved module oracles into the test-only tree, GCC Debug/Release each pass 274/274 CTest entries; MSVC and ClangCL Debug/Release each pass 272/272 (two optional wide-integer oracle tests are unsupported on these compiler targets). The earlier GitHub Actions run `43de799` passed 9/9 jobs before this relocation; remote CI, GCC ASan, and GCC UBSan have not yet been rerun on the current change. These results do not claim complete semantic review or 100% code coverage. ESP32-S3 API-level validation is **HW NOT VERIFIED**. Per-operation cycles and isolated library flash/RAM/stack have **NOT BEEN MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
 
 ## Documentation
 

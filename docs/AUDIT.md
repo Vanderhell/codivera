@@ -11,11 +11,13 @@ The migration preserved production function bodies while moving the APIs to desc
 - All 96 callable symbols have a located direct call in the combined maintained and preserved module test-source inventory.
 - Eight newly added direct test programs cover APIs that lacked a call in both prior test groups.
 - GCC 16.1.0, strict-warning Debug and Release build and CTest: **274/274 PASS** in each configuration on the namespaced source tree.
-- MSVC 19.42.34444.0, strict-warning Debug and Release: **272/272 PASS** in each configuration. The compiler does not support the optional `__int128` oracle test, so those two GCC-only CTest entries are omitted.
+- Following relocation of preserved module packages to `tests/oracle/legacy_modules/`, GCC 16.1.0 Debug and Release: **274/274 CTest PASS** in each configuration; preserved module source checks build in both.
+- Following that relocation, MSVC 19.42.34444.0 Debug and Release: **272/272 CTest PASS** in each configuration; the two `__int128`-dependent tests are unsupported and omitted. Preserved module source checks build in both configurations. A short build path was used to stay below Windows' traditional object-path limit.
+- Following that relocation, ClangCL 19.1.5 Debug and Release: **272/272 CTest PASS** in each configuration; the two `__int128`-dependent tests are unsupported and omitted. Preserved module source checks build in both configurations.
 - Installed CMake package consumer: **1/1 PASS** with GCC 16.1.0, Release, after installing to a temporary prefix and using the exported `Codivera::Codivera` target.
 - CMake compiles each public C header independently and one C++98 translation unit including all 97 public headers.
 - The build also compiles preserved module implementation sources and runs their preserved test programs against the namespaced product library.
-- Clang, sanitizer, installed-package, and remote CI evidence is recorded in `TESTING.md`.
+- Earlier Linux Clang, sanitizer, installed-package, and remote CI evidence is recorded in `TESTING.md`; GCC sanitizers and remote CI have not yet been rerun after the archive relocation.
 
 Direct-call inventory proves a function call is present; it does not by itself establish independent oracle quality, complete semantic coverage, or code coverage. Those remain separate review requirements.
 

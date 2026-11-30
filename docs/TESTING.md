@@ -12,13 +12,13 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Chec
 
 ## Recorded validation
 
-- GCC 16.1.0, Windows x64, Ninja, Debug, strict warnings, preserved module implementations and tests enabled: **274/274 CTest PASS** (2026-11-25).
-- GCC 16.1.0, Windows x64, Ninja, Release, strict warnings, preserved module implementations and tests enabled: **274/274 CTest PASS** (2026-11-25).
-- MSVC 19.42.34444.0, Debug and Release, strict warnings: **272/272 PASS** in each configuration. Two tests using the optional `__int128` oracle are unavailable in MSVC and are not silently counted as passing.
+- After relocating the preserved module packages under `tests/oracle/legacy_modules/`, GCC 16.1.0, Windows x64, Ninja, Debug and Release, strict warnings, preserved module implementations and tests enabled: **274/274 CTest PASS** in each configuration (2026-11-30).
+- After that relocation, MSVC 19.42.34444.0, Visual Studio 2022 x64, Debug and Release, strict warnings: **272/272 CTest PASS** in each configuration (2026-11-30). The two optional `__int128` oracle tests are excluded because MSVC does not support that extension. Build output was placed in `C:\tmp` because the repository path plus generated object names exceeded the traditional Windows `MAX_PATH` limit for some targets.
+- The preserved module source object target `codivera_module_sources` also builds with MSVC 19.42.34444.0 in Debug and Release after the relocation.
+- After the relocation, ClangCL 19.1.5, Visual Studio 2022 x64, Debug and Release, strict warnings: **272/272 CTest PASS** in each configuration (2026-11-30). The preserved module source object target builds in both configurations. The same optional `__int128` oracle is excluded on this compiler target.
 - GCC installed CMake package consumer, Release: **1/1 PASS** after staged installation.
-- The first remote workflow on commit `8d5ed5a` failed in test/build integration (missing direct `stddef.h` include in a preserved test and stale test-only compatibility mappings). These were fixed in the follow-up; the corrected final-commit workflow is pending.
-- Clang 22, GCC AddressSanitizer, GCC UndefinedBehaviorSanitizer, and MSVC Debug/Release: **PASS** in the final commit's GitHub Actions run.
-- GitHub Actions commit `43de799`: **9/9 jobs PASS**, including all six compiler/configuration jobs, both sanitizer jobs, and the installed CMake package consumer: [workflow run](https://github.com/Vanderhell/codivera/actions/runs/45673243871).
+- The earlier GitHub Actions workflow on commit `43de799` completed **9/9 jobs PASS**, including Clang, GCC ASan/UBSan, MSVC Debug/Release, and the package consumer: [workflow run](https://github.com/Vanderhell/codivera/actions/runs/45673243871). That run predates this archive relocation and is historical evidence, not remote validation of the current change.
+- GCC ASan/UBSan and remote GitHub Actions have **NOT BEEN RERUN** on the current archive-relocation change. ClangCL has been run locally; the earlier Linux Clang CI result remains historical.
 - CTest includes independent compile/link checks for each of the 97 public headers and a C++98 translation unit that includes all public headers.
 - The API reference generator locates direct calls in maintained tests and preserved module test sources. This is only a source-level inventory; test quality and mathematical oracle independence require separate review.
 
@@ -26,7 +26,7 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Chec
 
 There are 96 callable public APIs. Eight added direct test files cover CAN-FD DLC conversion, GNSS time-of-week operations, IEEE 802.15.4 timing operations, and LoRa data-rate/payload operations. CMake registers all maintained test programs and, when requested, migrated preserved module tests. To inspect the complete per-symbol call inventory, regenerate `docs/API_REFERENCE.md` with `python tools/generate_api_reference.py`.
 
-The preserved module test sources are executed as configure-time snapshots that rewrite old test includes and calls to the current product namespace. Original archived module files remain unchanged. Tests requiring compiler-specific wide integer support are optional only where the compiler lacks that extension.
+The preserved module test sources are executed as configure-time snapshots that rewrite old test includes and calls to the current product namespace. Original archived module files remain unchanged under `tests/oracle/legacy_modules/`, with an exact copy preserved in PrimitiveCore's internal research archive. Tests requiring compiler-specific wide integer support are optional only where the compiler lacks that extension.
 
 ## Hardware
 
