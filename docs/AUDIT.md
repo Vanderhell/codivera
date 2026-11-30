@@ -17,7 +17,7 @@ The migration preserved production function bodies while moving the APIs to desc
 - Installed CMake package consumer: **1/1 PASS** with GCC 16.1.0, Release, after installing to a temporary prefix and using the exported `Codivera::Codivera` target.
 - CMake compiles each public C header independently and one C++98 translation unit including all 97 public headers.
 - The build also compiles preserved module implementation sources and runs their preserved test programs against the namespaced product library.
-- Earlier Linux Clang, sanitizer, installed-package, and remote CI evidence is recorded in `TESTING.md`; GCC sanitizers and remote CI have not yet been rerun after the archive relocation.
+- Earlier Linux Clang, sanitizer, installed-package, and remote CI evidence is recorded in `TESTING.md`; current-source CI run `46377935390` is blocked by account billing/spending limit before any job step, and GCC sanitizers have not been rerun after the archive relocation.
 
 Direct-call inventory proves a function call is present; it does not by itself establish independent oracle quality, complete semantic coverage, or code coverage. Those remain separate review requirements.
 

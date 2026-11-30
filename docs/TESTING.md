@@ -18,7 +18,8 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Chec
 - After the relocation, ClangCL 19.1.5, Visual Studio 2022 x64, Debug and Release, strict warnings: **272/272 CTest PASS** in each configuration (2026-11-30). The preserved module source object target builds in both configurations. The same optional `__int128` oracle is excluded on this compiler target.
 - GCC installed CMake package consumer, Release: **1/1 PASS** after staged installation.
 - The earlier GitHub Actions workflow on commit `43de799` completed **9/9 jobs PASS**, including Clang, GCC ASan/UBSan, MSVC Debug/Release, and the package consumer: [workflow run](https://github.com/Vanderhell/codivera/actions/runs/45673243871). That run predates this archive relocation and is historical evidence, not remote validation of the current change.
-- GCC ASan/UBSan and remote GitHub Actions have **NOT BEEN RERUN** on the current archive-relocation change. ClangCL has been run locally; the earlier Linux Clang CI result remains historical.
+- Workflow for commit `1fd6347` was created, but GitHub blocked all nine jobs before startup because of an account billing or spending-limit issue; no workflow steps executed: [workflow run](https://github.com/Vanderhell/codivera/actions/runs/46377935390). This is **BLOCKED / NOT RUN**, not a source test result.
+- GCC ASan/UBSan have **NOT BEEN RERUN** on the current archive-relocation change. ClangCL has been run locally; the earlier Linux Clang CI result remains historical.
 - CTest includes independent compile/link checks for each of the 97 public headers and a C++98 translation unit that includes all public headers.
 - The API reference generator locates direct calls in maintained tests and preserved module test sources. This is only a source-level inventory; test quality and mathematical oracle independence require separate review.
 
