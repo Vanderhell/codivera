@@ -1,9 +1,27 @@
-"""Generate the public declaration index and test-source inventory."""
+"""Generate the public declaration index and direct test-source links."""
 
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+legacy_to_product = {}
+for compatibility_header in (ROOT / "tests" / "legacy_compat").rglob("*.h"):
+    content = compatibility_header.read_text(encoding="utf-8", errors="ignore")
+    for old_symbol, product_symbol in re.findall(
+        r"(?m)^\s*#define\s+(pc_[A-Za-z0-9_]+)\s+(codivera_[A-Za-z0-9_]+)", content
+    ):
+        legacy_to_product[old_symbol] = product_symbol
+product_to_legacy = {product: old for old, product in legacy_to_product.items()}
+
+test_sources = []
+for test in (ROOT / "tests").rglob("*.c"):
+    parts = test.relative_to(ROOT).parts
+    if "legacy_compat" in parts or "build" in parts or "src" in parts:
+        continue
+    # Include maintained tests and preserved module tests, but not archived implementations.
+    if "tests" not in parts:
+        continue
+    test_sources.append(test)
 entries = []
 for header in sorted((ROOT / "include" / "codivera").glob("*.h")):
     source = header.read_text(encoding="utf-8")
@@ -24,16 +42,16 @@ for header in sorted((ROOT / "include" / "codivera").glob("*.h")):
         description = " ".join(
             line.strip().lstrip("*").strip() for line in block.splitlines()
         ).strip()
-    calls = 0
-    for base in (ROOT / "tests", ROOT / "modules"):
-        if not base.exists():
-            continue
-        for test in base.rglob("*.c"):
-            if "legacy_compat" in test.parts:
-                continue
-            text = test.read_text(encoding="utf-8", errors="ignore")
-            calls += bool(re.search(r"\b" + re.escape(symbol) + r"\s*\(", text))
-    entries.append((symbol, header.relative_to(ROOT), declaration, description, calls))
+    direct_tests = []
+    aliases = [symbol]
+    if symbol in product_to_legacy:
+        aliases.append(product_to_legacy[symbol])
+    pattern = re.compile(r"\b(?:" + "|".join(map(re.escape, aliases)) + r")\s*\(")
+    for test in test_sources:
+        text = test.read_text(encoding="utf-8", errors="ignore")
+        if pattern.search(text):
+            direct_tests.append(test.relative_to(ROOT))
+    entries.append((symbol, header.relative_to(ROOT), declaration, description, direct_tests))
 
 if len(entries) != 96:
     raise SystemExit(f"expected 96 callable APIs, found {len(entries)}")
@@ -43,14 +61,14 @@ lines = [
     "",
     "## Scope",
     "",
-    "This index lists the declarations installed by the library. Signatures and function-specific comments are read from the public headers. A header without a detailed contract comment does not specify every invalid-input, aliasing, or failure guarantee; do not infer those from the function name.",
+    "This index lists the declarations installed by the library. Signatures and function-specific comments are read from the public headers. A header without a detailed contract comment does not specify every invalid-input, aliasing, or failure guarantee; do not infer those from the function name. Direct-test links identify source files containing a direct call, including preserved oracle tests; they do not certify assertion quality or oracle independence.",
     "",
     "**Public callable functions: 96.** The additional `cpx_q.h` header declares a value type, not a callable API.",
     "",
     "## Functions",
     "",
 ]
-for symbol, header, declaration, description, calls in entries:
+for symbol, header, declaration, description, direct_tests in entries:
     lines.extend(
         [
             f"### `{symbol}`",
@@ -63,7 +81,12 @@ for symbol, header, declaration, description, calls in entries:
                 if description
                 else "No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review."
             ),
-            f"- Test-source inventory: direct call located in {calls} retained test source file(s). This is an inventory result, not review of assertion quality or oracle independence.",
+            "- Direct test source(s): "
+            + (
+                ", ".join(f"`../{path.as_posix()}`" for path in direct_tests)
+                if direct_tests
+                else "none located in maintained or preserved test programs."
+            ),
             "",
         ]
     )

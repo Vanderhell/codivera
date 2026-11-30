@@ -21,7 +21,7 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Chec
 - Workflow for commit `1fd6347` was created, but GitHub blocked all nine jobs before startup because of an account billing or spending-limit issue; no workflow steps executed: [workflow run](https://github.com/Vanderhell/codivera/actions/runs/46377935390). This is **BLOCKED / NOT RUN**, not a source test result.
 - GCC ASan/UBSan have **NOT BEEN RERUN** on the current archive-relocation change. ClangCL has been run locally; the earlier Linux Clang CI result remains historical.
 - CTest includes independent compile/link checks for each of the 97 public headers and a C++98 translation unit that includes all public headers.
-- The API reference generator locates direct calls in maintained tests and preserved module test sources. This is only a source-level inventory; test quality and mathematical oracle independence require separate review.
+- The API reference generator now lists direct-call source paths, including current root tests and preserved oracle-module tests. Its latest inventory found direct calls for 96/96 public APIs. This is source-level coverage evidence; it does not certify assertion quality, independent-oracle quality, or that every optional test target was enabled in a particular build.
 
 ## Test suites and API coverage
 
