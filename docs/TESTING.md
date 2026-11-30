@@ -27,7 +27,7 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Chec
 
 There are 96 callable public APIs. Eight added direct test files cover CAN-FD DLC conversion, GNSS time-of-week operations, IEEE 802.15.4 timing operations, and LoRa data-rate/payload operations. CMake registers all maintained test programs and, when requested, migrated preserved module tests. To inspect the complete per-symbol call inventory, regenerate `docs/API_REFERENCE.md` with `python tools/generate_api_reference.py`.
 
-The preserved module test sources are executed as configure-time snapshots that rewrite old test includes and calls to the current product namespace. Original archived module files remain unchanged under `tests/oracle/legacy_modules/`, with an exact copy preserved in PrimitiveCore's internal research archive. Tests requiring compiler-specific wide integer support are optional only where the compiler lacks that extension.
+The preserved module test sources are executed as configure-time snapshots that rewrite legacy test includes and calls to the current product namespace. Original module files remain unchanged under `tests/oracle/legacy_modules/`. Tests requiring compiler-specific wide integer support are optional only where the compiler lacks that extension.
 
 ## Hardware
 

@@ -5,7 +5,7 @@
 - `include/codivera/` contains 97 self-contained public headers: 96 callable APIs and one public complex-value type.
 - `src/` contains 96 separately compilable C translation units with descriptive file names.
 - `tests/` contains maintained direct tests, the installed-package consumer, and test-only compatibility material.
-- `tests/oracle/legacy_modules/` retains the original module source and oracle tests outside the production include/source layout. The exact imported files are also archived internally in PrimitiveCore. CMake does not install these files. When enabled, CMake compiles preserved implementations separately and runs test-source snapshots against the namespaced library.
+- `tests/oracle/legacy_modules/` retains module sources and oracle tests outside the production include/source layout. CMake does not install these files. When enabled, CMake compiles preserved implementations separately and runs test-source snapshots against the namespaced library.
 - `docs/` describes API inventory, testing, architecture, and currently measured or unmeasured performance.
 
 ## Linking and dependencies
