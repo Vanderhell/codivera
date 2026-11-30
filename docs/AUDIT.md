@@ -8,6 +8,8 @@ The migration preserved production function bodies while moving the APIs to desc
 
 ## Test evidence
 
+- Added `tests/protocol_validation_differential.c` to provide maintained direct tests in addition to preserved module tests for five protocol APIs. GCC 16.1.0 strict C99 Debug and Release on the current revision: **275/275 CTest PASS** in each configuration, including all preserved module oracles. The program performs 100,000 deterministic cases for I2C address validation, LIN/OneWire pulse windows and SPI setup tick conversion; OneWire CRC is checked exhaustively for all 65,536 state/byte pairs, against the CRC-8/MAXIM-DOW `123456789` check value `0xA1`, and invalid inputs preserve the output.
+
 - All 96 callable symbols have a located direct call in the combined maintained and preserved module test-source inventory.
 - Eight newly added direct test programs cover APIs that lacked a call in both prior test groups.
 - GCC 16.1.0, strict-warning Debug and Release build and CTest: **274/274 PASS** in each configuration on the namespaced source tree.

@@ -230,7 +230,7 @@ This index lists the declarations installed by the library. Signatures and funct
 - Header: `include/codivera/i2c_address7_validate_u32.h`
 - Declaration: `bool codivera_i2c_address7_validate_u32(uint32_t address);`
 - Header contract: Return true exactly when address fits the seven-bit field 0..127. Reserved I2C addresses are included; this checks field width only.
-- Direct test source(s): `../tests/oracle/legacy_modules/3090_i2c-address7-validate-u32/tests/test_address7.c`
+- Direct test source(s): `../tests/protocol_validation_differential.c`; `../tests/oracle/legacy_modules/3090_i2c-address7-validate-u32/tests/test_address7.c`
 
 ### `codivera_ieee154_beacon_interval_u32`
 
@@ -335,7 +335,7 @@ This index lists the declarations installed by the library. Signatures and funct
 - Header: `include/codivera/lin_wakeup_pulse_check_u32.h`
 - Declaration: `bool codivera_lin_wakeup_pulse_check_u32(uint32_t dominant_us);`
 - Header contract: Return true when the dominant pulse duration is inclusively within 250..5000 microseconds.
-- Direct test source(s): `../tests/oracle/legacy_modules/3039_lin-wakeup-pulse-check-u32/tests/test_wakeup.c`
+- Direct test source(s): `../tests/protocol_validation_differential.c`; `../tests/oracle/legacy_modules/3039_lin-wakeup-pulse-check-u32/tests/test_wakeup.c`
 
 ### `codivera_load_be16_u32`
 
@@ -447,7 +447,7 @@ This index lists the declarations installed by the library. Signatures and funct
 - Header: `include/codivera/onewire_crc8_step_u32.h`
 - Declaration: `bool codivera_onewire_crc8_step_u32(uint32_t crc, uint32_t data_byte, uint32_t *updated_crc);`
 - Header contract: Update a CRC-8/MAXIM-DOW (Dallas/Maxim, reflected polynomial 0x8C) state with one byte. crc and data_byte must fit uint8_t; NULL output or out-of-range input fails without changing *updated_crc.
-- Direct test source(s): `../tests/oracle/legacy_modules/3110_onewire-crc8-step-u32/tests/emit_crc8.c`, `../tests/oracle/legacy_modules/3110_onewire-crc8-step-u32/tests/test_crc8.c`
+- Direct test source(s): `../tests/protocol_validation_differential.c`; `../tests/oracle/legacy_modules/3110_onewire-crc8-step-u32/tests/emit_crc8.c`, `../tests/oracle/legacy_modules/3110_onewire-crc8-step-u32/tests/test_crc8.c`
 
 ### `codivera_onewire_rom_validate_u32`
 
@@ -475,7 +475,7 @@ This index lists the declarations installed by the library. Signatures and funct
 - Header: `include/codivera/onewire_write0_window_u32.h`
 - Declaration: `bool codivera_onewire_write0_window_u32(uint32_t low_us);`
 - Header contract: Return true when the standard-speed DS18B20 write-0 low pulse is within the inclusive 60..120 microsecond window.
-- Direct test source(s): `../tests/oracle/legacy_modules/3104_onewire-write0-window-u32/tests/test_write0.c`
+- Direct test source(s): `../tests/protocol_validation_differential.c`; `../tests/oracle/legacy_modules/3104_onewire-write0-window-u32/tests/test_write0.c`
 
 ### `codivera_pack_fixed_width_u32`
 
@@ -559,7 +559,7 @@ This index lists the declarations installed by the library. Signatures and funct
 - Header: `include/codivera/spi_cs_setup_ticks_u32.h`
 - Declaration: `bool codivera_spi_cs_setup_ticks_u32(uint32_t setup_ns, uint32_t timer_hz, uint32_t *ticks);`
 - Header contract: Convert setup_ns at timer_hz to minimum whole ticks, rounding upward. timer_hz must be nonzero and ticks non-NULL; failure leaves *ticks intact.
-- Direct test source(s): `../tests/oracle/legacy_modules/3068_spi-cs-setup-ticks-u32/tests/test_setup.c`
+- Direct test source(s): `../tests/protocol_validation_differential.c`; `../tests/oracle/legacy_modules/3068_spi-cs-setup-ticks-u32/tests/test_setup.c`
 
 ### `codivera_store_be16_u32`
 

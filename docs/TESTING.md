@@ -12,6 +12,8 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Chec
 
 ## Recorded validation
 
+- On the current protocol-test revision, GCC 16.1.0, Windows x64, Ninja, strict warnings, Debug and Release with preserved module sources and tests enabled: **275/275 CTest PASS** in each configuration (2026-11-30). The `protocol_validation_differential` program directly tests the I2C address, LIN wake pulse, OneWire CRC-8 step, OneWire write-0 window and SPI setup conversion APIs. It includes 100,000 fixed-seed inputs per range/conversion API, exhaustive CRC byte/state pairs, a CRC-8/MAXIM-DOW check vector, invalid inputs and failure-output preservation where applicable.
+
 - After relocating the preserved module packages under `tests/oracle/legacy_modules/`, GCC 16.1.0, Windows x64, Ninja, Debug and Release, strict warnings, preserved module implementations and tests enabled: **274/274 CTest PASS** in each configuration (2026-11-30).
 - After that relocation, MSVC 19.42.34444.0, Visual Studio 2022 x64, Debug and Release, strict warnings: **272/272 CTest PASS** in each configuration (2026-11-30). The two optional `__int128` oracle tests are excluded because MSVC does not support that extension. Build output was placed in `C:\tmp` because the repository path plus generated object names exceeded the traditional Windows `MAX_PATH` limit for some targets.
 - The preserved module source object target `codivera_module_sources` also builds with MSVC 19.42.34444.0 in Debug and Release after the relocation.
