@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+/* Return true only for a strictly increasing sequence. Zero count is valid,
+ * including values == NULL; NULL with nonzero count is invalid. */
 bool codivera_table_validate_monotonic_i32(const int32_t *values, size_t count);
 
 #ifdef __cplusplus

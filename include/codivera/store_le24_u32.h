@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+/* Store value as three little-endian bytes. Requires data, length >= 3 and
+ * value <= 0xFFFFFF; failure leaves the buffer unchanged. */
 bool codivera_store_le24_u32(uint32_t value, uint8_t *data, size_t length);
 
 #ifdef __cplusplus

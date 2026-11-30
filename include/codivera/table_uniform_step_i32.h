@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+/* Check for a constant adjacent difference in a nondecreasing int32 table
+ * (zero step allowed). Requires >=2 entries; failure leaves *step unchanged. */
 bool codivera_table_uniform_step_i32(const int32_t *values, size_t count,
                                uint32_t *step);
 

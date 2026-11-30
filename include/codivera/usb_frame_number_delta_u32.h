@@ -7,6 +7,8 @@
 extern "C" {
 #endif
 
+/* Return forward modulo-2048 frame delta [0,2047]. Inputs must be <2048;
+ * invalid inputs or NULL output fail unchanged. Full wraps are ambiguous. */
 bool codivera_usb_frame_number_delta_u32(uint32_t previous, uint32_t current,
                                    uint32_t *delta);
 

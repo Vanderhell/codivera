@@ -7,6 +7,8 @@
 extern "C" {
 #endif
 
+/* Return worst-case SLIP buffer size: two bytes per payload byte plus one
+ * END delimiter. Reject NULL output or uint32 overflow; failure unchanged. */
 bool codivera_slip_encoded_length_u32(uint32_t payload_length, uint32_t *encoded_length);
 
 #ifdef __cplusplus

@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+/* Store value as four big-endian bytes. Requires data and length >= 4;
+ * failure leaves the buffer unchanged. */
 bool codivera_store_be32_u32(uint32_t value, uint8_t *data, size_t length);
 
 #ifdef __cplusplus

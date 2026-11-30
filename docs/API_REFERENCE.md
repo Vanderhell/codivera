@@ -208,7 +208,7 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/escape_count_u32.h`
 - Declaration: `bool codivera_escape_count_u32(const uint8_t *data, size_t length, const uint8_t escape_bitmap[32], uint32_t *count);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Count input bytes selected by the 256-bit bitmap (byte value n is selected by bit n). escape_bitmap and count are required; data may be NULL only for length zero. A count exceeding UINT32_MAX fails without changing *count.
 - Direct test source(s): `../tests/2185_escape-count-u32_differential.c`, `../tests/oracle/legacy_modules/2185_escape-count-u32/tests/differential.c`
 
 ### `codivera_gnss_tow_delta_u32`
@@ -341,42 +341,42 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/load_be16_u32.h`
 - Declaration: `bool codivera_load_be16_u32(const uint8_t *data, size_t length, uint32_t *value);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Read the first two bytes as one big-endian unsigned integer. Requires data, value and length >= 2; failure leaves *value unchanged.
 - Direct test source(s): `../tests/2165_load-be16-u32_differential.c`, `../tests/oracle/legacy_modules/2165_load-be16-u32/tests/differential.c`
 
 ### `codivera_load_be24_u32`
 
 - Header: `include/codivera/load_be24_u32.h`
 - Declaration: `bool codivera_load_be24_u32(const uint8_t *data, size_t length, uint32_t *value);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Read the first three bytes as one big-endian unsigned integer. Requires data, value and length >= 3; failure leaves *value unchanged.
 - Direct test source(s): `../tests/2167_load-be24-u32_differential.c`, `../tests/oracle/legacy_modules/2167_load-be24-u32/tests/differential.c`
 
 ### `codivera_load_be32_u32`
 
 - Header: `include/codivera/load_be32_u32.h`
 - Declaration: `bool codivera_load_be32_u32(const uint8_t *data, size_t length, uint32_t *value);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Read the first four bytes as one big-endian uint32_t. Requires data, value and length >= 4; failure leaves *value unchanged.
 - Direct test source(s): `../tests/2169_load-be32-u32_differential.c`, `../tests/oracle/legacy_modules/2169_load-be32-u32/tests/differential.c`
 
 ### `codivera_load_le16_u32`
 
 - Header: `include/codivera/load_le16_u32.h`
 - Declaration: `bool codivera_load_le16_u32(const uint8_t *data, size_t length, uint32_t *value);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Read the first two bytes as one little-endian unsigned integer. Requires data, value and length >= 2; failure leaves *value unchanged.
 - Direct test source(s): `../tests/2166_load-le16-u32_differential.c`, `../tests/oracle/legacy_modules/2166_load-le16-u32/tests/differential.c`
 
 ### `codivera_load_le24_u32`
 
 - Header: `include/codivera/load_le24_u32.h`
 - Declaration: `bool codivera_load_le24_u32(const uint8_t *data, size_t length, uint32_t *value);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Read the first three bytes as one little-endian unsigned integer. Requires data, value and length >= 3; failure leaves *value unchanged.
 - Direct test source(s): `../tests/2168_load-le24-u32_differential.c`, `../tests/oracle/legacy_modules/2168_load-le24-u32/tests/differential.c`
 
 ### `codivera_load_le32_u32`
 
 - Header: `include/codivera/load_le32_u32.h`
 - Declaration: `bool codivera_load_le32_u32(const uint8_t *data, size_t length, uint32_t *value);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Read the first four bytes as one little-endian uint32_t. Requires data, value and length >= 4; failure leaves *value unchanged.
 - Direct test source(s): `../tests/2170_load-le32-u32_differential.c`, `../tests/oracle/legacy_modules/2170_load-le32-u32/tests/differential.c`
 
 ### `codivera_lora_lowdatarate_flag_u32`
@@ -446,42 +446,42 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/onewire_crc8_step_u32.h`
 - Declaration: `bool codivera_onewire_crc8_step_u32(uint32_t crc, uint32_t data_byte, uint32_t *updated_crc);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Update a CRC-8/MAXIM-DOW (Dallas/Maxim, reflected polynomial 0x8C) state with one byte. crc and data_byte must fit uint8_t; NULL output or out-of-range input fails without changing *updated_crc.
 - Direct test source(s): `../tests/oracle/legacy_modules/3110_onewire-crc8-step-u32/tests/emit_crc8.c`, `../tests/oracle/legacy_modules/3110_onewire-crc8-step-u32/tests/test_crc8.c`
 
 ### `codivera_onewire_rom_validate_u32`
 
 - Header: `include/codivera/onewire_rom_validate_u32.h`
 - Declaration: `bool codivera_onewire_rom_validate_u32(uint32_t rom_low, uint32_t rom_high);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Validate the Dallas/Maxim CRC-8 of a 64-bit ROM code. rom_low contains ROM bytes 0..3, least-significant byte first; rom_high contains bytes 4..7, least-significant byte first, with byte 7 holding the CRC.
 - Direct test source(s): `../tests/3112_onewire-rom-validate-u32_test_rom.c`, `../tests/oracle/legacy_modules/3112_onewire-rom-validate-u32/tests/test_rom.c`
 
 ### `codivera_onewire_search_branch_u32`
 
 - Header: `include/codivera/onewire_search_branch_u32.h`
 - Declaration: `bool codivera_onewire_search_branch_u32(uint32_t id_bit, uint32_t complement_bit, uint32_t discrepancy_direction, uint32_t *direction);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Choose a 1-Wire Search ROM branch. Inputs must be bits; the 1/1 pair is invalid. On a 0/0 discrepancy use discrepancy_direction; otherwise choose id_bit. Invalid inputs or NULL output fail without changing *direction.
 - Direct test source(s): `../tests/3114_onewire-search-branch-u32_test_branch.c`, `../tests/oracle/legacy_modules/3114_onewire-search-branch-u32/tests/test_branch.c`
 
 ### `codivera_onewire_search_discrepancy_u32`
 
 - Header: `include/codivera/onewire_search_discrepancy_u32.h`
 - Declaration: `bool codivera_onewire_search_discrepancy_u32(uint32_t bit_number, uint32_t last_discrepancy, uint32_t previous_rom_bit, uint32_t *direction);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Select a search direction for bit_number 1..64 from last_discrepancy (0..64) and the previous ROM bit (0 or 1): retain the prior bit before the last discrepancy, choose 1 at it, and choose 0 after it. Invalid inputs or NULL output fail without changing *direction.
 - Direct test source(s): `../tests/3115_onewire-search-discrepancy-u32_test_discrepancy.c`, `../tests/oracle/legacy_modules/3115_onewire-search-discrepancy-u32/tests/test_discrepancy.c`
 
 ### `codivera_onewire_write0_window_u32`
 
 - Header: `include/codivera/onewire_write0_window_u32.h`
 - Declaration: `bool codivera_onewire_write0_window_u32(uint32_t low_us);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return true when the standard-speed DS18B20 write-0 low pulse is within the inclusive 60..120 microsecond window.
 - Direct test source(s): `../tests/oracle/legacy_modules/3104_onewire-write0-window-u32/tests/test_write0.c`
 
 ### `codivera_pack_fixed_width_u32`
 
 - Header: `include/codivera/pack_fixed_width_u32.h`
 - Declaration: `bool codivera_pack_fixed_width_u32(const uint32_t *values,size_t count,uint8_t width, uint8_t *bytes,size_t capacity,size_t *written);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Pack count values into little-endian bit order using width 0..32 bits per value. Requires count>0, values/written non-NULL, sufficient capacity, and values <= the width mask (all zero at width 0). The values, bytes and written regions must not overlap. Failure leaves bytes and *written intact.
 - Direct test source(s): `../tests/0959_pack-fixed-width-u32_test_pack_fixed_width.c`, `../tests/oracle/legacy_modules/0959_pack-fixed-width-u32/tests/test_pack_fixed_width.c`
 
 ### `codivera_pack_u16_pair_u32`
@@ -530,7 +530,7 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/rgb_to_hsl_q.h`
 - Declaration: `bool codivera_rgb_to_hsl_q(uint8_t red, uint8_t green, uint8_t blue, codivera_hsl_q16_t *hsl);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Convert encoded U8 RGB components to HSL. NULL output fails unchanged.
 - Direct test source(s): `../tests/3625_rgb-to-hsl-q_exhaustive.c`, `../tests/oracle/legacy_modules/3625_rgb-to-hsl-q/tests/exhaustive.c`
 
 ### `codivera_rgb_to_hsv_q`
@@ -544,91 +544,91 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/rll_violation_count_u32.h`
 - Declaration: `bool codivera_rll_violation_count_u32(uint32_t word, uint32_t d, uint32_t k, uint8_t *violation_count);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Scan word from bit 0 to bit 31 and count consecutive-one pairs whose intervening zero run is outside [d,k]. Leading/trailing zero runs are not counted. Requires d<k and non-NULL output; failure leaves it unchanged.
 - Direct test source(s): `../tests/2211_rll-violation-count-u32_differential.c`, `../tests/oracle/legacy_modules/2211_rll-violation-count-u32/tests/differential.c`
 
 ### `codivera_slip_encoded_length_u32`
 
 - Header: `include/codivera/slip_encoded_length_u32.h`
 - Declaration: `bool codivera_slip_encoded_length_u32(uint32_t payload_length, uint32_t *encoded_length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return worst-case SLIP buffer size: two bytes per payload byte plus one END delimiter. Reject NULL output or uint32 overflow; failure unchanged.
 - Direct test source(s): `../tests/2183_slip-encoded-length-u32_differential.c`, `../tests/oracle/legacy_modules/2183_slip-encoded-length-u32/tests/differential.c`
 
 ### `codivera_spi_cs_setup_ticks_u32`
 
 - Header: `include/codivera/spi_cs_setup_ticks_u32.h`
 - Declaration: `bool codivera_spi_cs_setup_ticks_u32(uint32_t setup_ns, uint32_t timer_hz, uint32_t *ticks);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Convert setup_ns at timer_hz to minimum whole ticks, rounding upward. timer_hz must be nonzero and ticks non-NULL; failure leaves *ticks intact.
 - Direct test source(s): `../tests/oracle/legacy_modules/3068_spi-cs-setup-ticks-u32/tests/test_setup.c`
 
 ### `codivera_store_be16_u32`
 
 - Header: `include/codivera/store_be16_u32.h`
 - Declaration: `bool codivera_store_be16_u32(uint32_t value, uint8_t *data, size_t length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Store value as two big-endian bytes. Requires data, length >= 2 and value <= 65535; failure leaves the buffer unchanged.
 - Direct test source(s): `../tests/2171_store-be16-u32_differential.c`, `../tests/oracle/legacy_modules/2171_store-be16-u32/tests/differential.c`
 
 ### `codivera_store_be24_u32`
 
 - Header: `include/codivera/store_be24_u32.h`
 - Declaration: `bool codivera_store_be24_u32(uint32_t value, uint8_t *data, size_t length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Store value as three big-endian bytes. Requires data, length >= 3 and value <= 0xFFFFFF; failure leaves the buffer unchanged.
 - Direct test source(s): `../tests/2173_store-be24-u32_differential.c`, `../tests/oracle/legacy_modules/2173_store-be24-u32/tests/differential.c`
 
 ### `codivera_store_be32_u32`
 
 - Header: `include/codivera/store_be32_u32.h`
 - Declaration: `bool codivera_store_be32_u32(uint32_t value, uint8_t *data, size_t length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Store value as four big-endian bytes. Requires data and length >= 4; failure leaves the buffer unchanged.
 - Direct test source(s): `../tests/2175_store-be32-u32_differential.c`, `../tests/oracle/legacy_modules/2175_store-be32-u32/tests/differential.c`
 
 ### `codivera_store_le16_u32`
 
 - Header: `include/codivera/store_le16_u32.h`
 - Declaration: `bool codivera_store_le16_u32(uint32_t value, uint8_t *data, size_t length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Store value as two little-endian bytes. Requires data, length >= 2 and value <= 65535; failure leaves the buffer unchanged.
 - Direct test source(s): `../tests/2172_store-le16-u32_differential.c`, `../tests/oracle/legacy_modules/2172_store-le16-u32/tests/differential.c`
 
 ### `codivera_store_le24_u32`
 
 - Header: `include/codivera/store_le24_u32.h`
 - Declaration: `bool codivera_store_le24_u32(uint32_t value, uint8_t *data, size_t length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Store value as three little-endian bytes. Requires data, length >= 3 and value <= 0xFFFFFF; failure leaves the buffer unchanged.
 - Direct test source(s): `../tests/2174_store-le24-u32_differential.c`, `../tests/oracle/legacy_modules/2174_store-le24-u32/tests/differential.c`
 
 ### `codivera_store_le32_u32`
 
 - Header: `include/codivera/store_le32_u32.h`
 - Declaration: `bool codivera_store_le32_u32(uint32_t value, uint8_t *data, size_t length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Store value as four little-endian bytes. Requires data and length >= 4; failure leaves the buffer unchanged.
 - Direct test source(s): `../tests/2176_store-le32-u32_differential.c`, `../tests/oracle/legacy_modules/2176_store-le32-u32/tests/differential.c`
 
 ### `codivera_table_spacing_max_i32`
 
 - Header: `include/codivera/table_spacing_max_i32.h`
 - Declaration: `bool codivera_table_spacing_max_i32(const int32_t *values, size_t count, uint32_t *maximum_gap);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Find the largest adjacent gap in a nondecreasing int32 table (duplicates allowed). Requires >=2 entries and non-NULL pointers; failure unchanged.
 - Direct test source(s): `../tests/0856_table-spacing-max-i32_test_spacing.c`, `../tests/oracle/legacy_modules/0856_table-spacing-max-i32/tests/test_spacing.c`
 
 ### `codivera_table_spacing_min_i32`
 
 - Header: `include/codivera/table_spacing_min_i32.h`
 - Declaration: `bool codivera_table_spacing_min_i32(const int32_t *values, size_t count, uint32_t *minimum_gap);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Find the smallest adjacent gap in a nondecreasing int32 table (duplicates allowed). Requires >=2 entries and non-NULL pointers; failure unchanged.
 - Direct test source(s): `../tests/0855_table-spacing-min-i32_test_spacing.c`, `../tests/oracle/legacy_modules/0855_table-spacing-min-i32/tests/test_spacing.c`
 
 ### `codivera_table_uniform_step_i32`
 
 - Header: `include/codivera/table_uniform_step_i32.h`
 - Declaration: `bool codivera_table_uniform_step_i32(const int32_t *values, size_t count, uint32_t *step);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Check for a constant adjacent difference in a nondecreasing int32 table (zero step allowed). Requires >=2 entries; failure leaves *step unchanged.
 - Direct test source(s): `../tests/0857_table-uniform-step-i32_test_uniform.c`, `../tests/oracle/legacy_modules/0857_table-uniform-step-i32/tests/test_uniform.c`
 
 ### `codivera_table_validate_monotonic_i32`
 
 - Header: `include/codivera/table_validate_monotonic_i32.h`
 - Declaration: `bool codivera_table_validate_monotonic_i32(const int32_t *values, size_t count);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return true only for a strictly increasing sequence. Zero count is valid, including values == NULL; NULL with nonzero count is invalid.
 - Direct test source(s): `../tests/0854_table-validate-monotonic-i32_test_validate.c`, `../tests/oracle/legacy_modules/0854_table-validate-monotonic-i32/tests/test_validate.c`
 
 ### `codivera_tcpseq_sack_span_u32`
@@ -656,26 +656,26 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/unpack_fixed_width_u32.h`
 - Declaration: `bool codivera_unpack_fixed_width_u32(const uint8_t *bytes,size_t byte_count, uint8_t width,size_t count,uint32_t *values, size_t capacity);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Unpack exactly count values from little-endian bit order at width 0..32. Requires count>0, capacity>=count, exact encoded byte_count, zero unused high padding bits, and non-NULL values (bytes may be NULL only at width 0). bytes and values must not overlap. Invalid input fails before writes.
 - Direct test source(s): `../tests/0960_unpack-fixed-width-u32_test_unpack_fixed_width.c`, `../tests/oracle/legacy_modules/0960_unpack-fixed-width-u32/tests/test_unpack_fixed_width.c`
 
 ### `codivera_usb_endpoint_interval_u32`
 
 - Header: `include/codivera/usb_endpoint_interval_u32.h`
 - Declaration: `bool codivera_usb_endpoint_interval_u32(uint32_t speed, uint32_t endpoint_type, uint32_t b_interval, uint32_t *interval_us);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Convert supported USB periodic-endpoint bInterval to microseconds. speed codes: 1 low, 2 full, 3 high; type codes: 1 interrupt, 2 isochronous. Unsupported combinations or invalid descriptor values fail unchanged.
 - Direct test source(s): `../tests/3123_usb-endpoint-interval-u32_test_endpoint_interval.c`, `../tests/oracle/legacy_modules/3123_usb-endpoint-interval-u32/tests/test_endpoint_interval.c`
 
 ### `codivera_usb_frame_number_delta_u32`
 
 - Header: `include/codivera/usb_frame_number_delta_u32.h`
 - Declaration: `bool codivera_usb_frame_number_delta_u32(uint32_t previous, uint32_t current, uint32_t *delta);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return forward modulo-2048 frame delta [0,2047]. Inputs must be <2048; invalid inputs or NULL output fail unchanged. Full wraps are ambiguous.
 - Direct test source(s): `../tests/3124_usb-frame-number-delta-u32_test_frame_delta.c`, `../tests/oracle/legacy_modules/3124_usb-frame-number-delta-u32/tests/test_frame_delta.c`
 
 ### `codivera_usb_microframe_delta_u32`
 
 - Header: `include/codivera/usb_microframe_delta_u32.h`
 - Declaration: `bool codivera_usb_microframe_delta_u32(uint32_t previous, uint32_t current, uint32_t *delta);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return forward modulo-16384 delta between 14-bit FRINDEX values. Inputs must be <=0x3FFF; invalid values or NULL output fail unchanged. Full wraps cannot be detected from these values alone.
 - Direct test source(s): `../tests/3125_usb-microframe-delta-u32_test_microframe_delta.c`, `../tests/oracle/legacy_modules/3125_usb-microframe-delta-u32/tests/test_microframe_delta.c`

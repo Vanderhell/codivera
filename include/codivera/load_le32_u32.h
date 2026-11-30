@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+/* Read the first four bytes as one little-endian uint32_t. Requires data,
+ * value and length >= 4; failure leaves *value unchanged. */
 bool codivera_load_le32_u32(const uint8_t *data, size_t length, uint32_t *value);
 
 #ifdef __cplusplus

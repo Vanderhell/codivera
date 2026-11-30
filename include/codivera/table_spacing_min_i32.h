@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+/* Find the smallest adjacent gap in a nondecreasing int32 table (duplicates
+ * allowed). Requires >=2 entries and non-NULL pointers; failure unchanged. */
 bool codivera_table_spacing_min_i32(const int32_t *values, size_t count,
                               uint32_t *minimum_gap);
 

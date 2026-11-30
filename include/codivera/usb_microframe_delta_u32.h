@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+/* Return forward modulo-16384 delta between 14-bit FRINDEX values. Inputs
+ * must be <=0x3FFF; invalid values or NULL output fail unchanged. Full wraps
+ * cannot be detected from these values alone. */
 bool codivera_usb_microframe_delta_u32(uint32_t previous, uint32_t current,
                                  uint32_t *delta);
 

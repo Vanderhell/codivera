@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+/* Convert supported USB periodic-endpoint bInterval to microseconds.
+ * speed codes: 1 low, 2 full, 3 high; type codes: 1 interrupt, 2 isochronous.
+ * Unsupported combinations or invalid descriptor values fail unchanged. */
 bool codivera_usb_endpoint_interval_u32(uint32_t speed, uint32_t endpoint_type,
                                   uint32_t b_interval, uint32_t *interval_us);
 
