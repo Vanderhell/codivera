@@ -7,6 +7,8 @@
 extern "C" {
 #endif
 
+/* Return true when the dominant pulse duration is inclusively within
+ * 250..5000 microseconds. */
 bool codivera_lin_wakeup_pulse_check_u32(uint32_t dominant_us);
 
 #ifdef __cplusplus

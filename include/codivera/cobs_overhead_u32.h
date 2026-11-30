@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+/* Return COBS overhead excluding the trailing zero delimiter: 1 for an
+ * empty payload, otherwise 1 + floor((length-1)/254). NULL output fails
+ * without changing *overhead. */
 bool codivera_cobs_overhead_u32(uint32_t payload_length, uint32_t *overhead);
 
 #ifdef __cplusplus

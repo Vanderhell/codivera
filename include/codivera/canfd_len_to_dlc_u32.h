@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+/* Convert an exactly representable CAN FD payload length (0..8, 12, 16,
+ * 20, 24, 32, 48, or 64) to its DLC. Other lengths or NULL output fail
+ * without changing *dlc. */
 bool codivera_canfd_len_to_dlc_u32(uint32_t payload_length, uint32_t *dlc);
 
 #ifdef __cplusplus

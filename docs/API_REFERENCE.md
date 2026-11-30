@@ -152,14 +152,14 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/canfd_dlc_to_len_u32.h`
 - Declaration: `bool codivera_canfd_dlc_to_len_u32(uint32_t dlc, uint32_t *payload_length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Convert CAN FD DLC 0..15 to payload bytes using the standard mapping 0..8 -> 0..8, then 9..15 -> 12,16,20,24,32,48,64. Invalid DLC or NULL output returns false without changing *payload_length.
 - Direct test source(s): `../tests/api_canfd_dlc_to_len.c`, `../tests/api_canfd_len_to_dlc.c`
 
 ### `codivera_canfd_len_to_dlc_u32`
 
 - Header: `include/codivera/canfd_len_to_dlc_u32.h`
 - Declaration: `bool codivera_canfd_len_to_dlc_u32(uint32_t payload_length, uint32_t *dlc);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Convert an exactly representable CAN FD payload length (0..8, 12, 16, 20, 24, 32, 48, or 64) to its DLC. Other lengths or NULL output fail without changing *dlc.
 - Direct test source(s): `../tests/api_canfd_len_to_dlc.c`
 
 ### `codivera_checksum_incremental_delta_u32`
@@ -173,14 +173,14 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/cobs_encoded_length_u32.h`
 - Declaration: `bool codivera_cobs_encoded_length_u32(uint32_t payload_length, uint32_t *encoded_length);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return the COBS frame body length, excluding the trailing zero delimiter. Length is payload + overhead, with overhead 1 for empty input and 1 + floor((length-1)/254) otherwise. NULL output or uint32 overflow fails without changing *encoded_length.
 - Direct test source(s): `../tests/2182_cobs-encoded-length-u32_differential.c`, `../tests/oracle/legacy_modules/2182_cobs-encoded-length-u32/tests/differential.c`
 
 ### `codivera_cobs_overhead_u32`
 
 - Header: `include/codivera/cobs_overhead_u32.h`
 - Declaration: `bool codivera_cobs_overhead_u32(uint32_t payload_length, uint32_t *overhead);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return COBS overhead excluding the trailing zero delimiter: 1 for an empty payload, otherwise 1 + floor((length-1)/254). NULL output fails without changing *overhead.
 - Direct test source(s): `../tests/2181_cobs-overhead-u32_differential.c`, `../tests/oracle/legacy_modules/2181_cobs-overhead-u32/tests/differential.c`
 
 ### `codivera_complement_code_decode_u32`
@@ -229,7 +229,7 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/i2c_address7_validate_u32.h`
 - Declaration: `bool codivera_i2c_address7_validate_u32(uint32_t address);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return true exactly when address fits the seven-bit field 0..127. Reserved I2C addresses are included; this checks field width only.
 - Direct test source(s): `../tests/oracle/legacy_modules/3090_i2c-address7-validate-u32/tests/test_address7.c`
 
 ### `codivera_ieee154_beacon_interval_u32`
@@ -334,7 +334,7 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/lin_wakeup_pulse_check_u32.h`
 - Declaration: `bool codivera_lin_wakeup_pulse_check_u32(uint32_t dominant_us);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Return true when the dominant pulse duration is inclusively within 250..5000 microseconds.
 - Direct test source(s): `../tests/oracle/legacy_modules/3039_lin-wakeup-pulse-check-u32/tests/test_wakeup.c`
 
 ### `codivera_load_be16_u32`

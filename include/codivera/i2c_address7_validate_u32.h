@@ -7,6 +7,8 @@
 extern "C" {
 #endif
 
+/* Return true exactly when address fits the seven-bit field 0..127. Reserved
+ * I2C addresses are included; this checks field width only. */
 bool codivera_i2c_address7_validate_u32(uint32_t address);
 
 #ifdef __cplusplus
