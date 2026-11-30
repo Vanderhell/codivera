@@ -6,6 +6,8 @@
 extern "C" {
 #endif
 
+/* Decode any A-law octet into a signed linear int16 sample. Every 8-bit
+ * pattern is a valid code; decoded values are in [-32256, 32256]. */
 int16_t codivera_a_law_decode_q15_experiment(uint8_t code);
 
 #ifdef __cplusplus

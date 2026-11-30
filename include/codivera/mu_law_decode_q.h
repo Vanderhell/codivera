@@ -7,6 +7,8 @@ extern "C" {
 #endif
 
 /* Decode one G.711 mu-law octet to signed Q15 / linear PCM. */
+/* Decode any mu-law octet into a signed linear int16 sample. Every 8-bit
+ * pattern is valid; decoded magnitudes are at most 32124. */
 int16_t codivera_mu_law_decode_q15_experiment(uint8_t code);
 
 #ifdef __cplusplus

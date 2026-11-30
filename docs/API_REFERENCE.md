@@ -12,14 +12,14 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/a_law_decode_q.h`
 - Declaration: `int16_t codivera_a_law_decode_q15_experiment(uint8_t code);`
-- Header contract: No function-specific contract comment is present in the header; range, error, and aliasing details require implementation-level review.
+- Header contract: Decode any A-law octet into a signed linear int16 sample. Every 8-bit pattern is a valid code; decoded values are in [-32256, 32256].
 - Direct test source(s): `../tests/oracle/legacy_modules/1092_a-law-decode-q/tests/test_a_law_decode.c`
 
 ### `codivera_a_law_encode_q15_experiment`
 
 - Header: `include/codivera/a_law_encode_q.h`
 - Declaration: `uint8_t codivera_a_law_encode_q15_experiment(int16_t pcm_q15);`
-- Header contract: Encode signed Q15 / PCM16 sample into one G.711 A-law octet.
+- Header contract: Encode any signed int16 linear PCM/Q15 sample into one A-law octet. All int16 inputs are accepted; the operation returns a code directly and has no failure path.
 - Direct test source(s): `../tests/oracle/legacy_modules/1091_a-law-encode-q/tests/test_a_law.c`
 
 ### `codivera_bcd_add_u32`
@@ -432,14 +432,14 @@ This index lists the declarations installed by the library. Signatures and funct
 
 - Header: `include/codivera/mu_law_decode_q.h`
 - Declaration: `int16_t codivera_mu_law_decode_q15_experiment(uint8_t code);`
-- Header contract: Decode one G.711 mu-law octet to signed Q15 / linear PCM.
+- Header contract: Decode any mu-law octet into a signed linear int16 sample. Every 8-bit pattern is valid; decoded magnitudes are at most 32124.
 - Direct test source(s): `../tests/oracle/legacy_modules/1090_mu-law-decode-q/tests/test_mu_law_decode.c`
 
 ### `codivera_mu_law_encode_q15_experiment`
 
 - Header: `include/codivera/mu_law_encode_q.h`
 - Declaration: `uint8_t codivera_mu_law_encode_q15_experiment(int16_t pcm_q15);`
-- Header contract: G.711 mu-law code for signed Q15/PCM16 sample, normalized full scale.
+- Header contract: Encode any signed int16 linear PCM/Q15 sample into one mu-law octet. The encoder clips magnitude to 32635 before applying the standard 0x84 bias.
 - Direct test source(s): `../tests/oracle/legacy_modules/1089_mu-law-encode-q/tests/test_mu_law.c`
 
 ### `codivera_onewire_crc8_step_u32`
