@@ -4,7 +4,7 @@
 
 The public install tree contains 96 callable APIs in 97 self-contained headers (the extra header defines the public `codivera_cpx_q` value type). The implementation tree has 96 translation units. Public function symbols use the `codivera_` namespace. The legacy `pc_` entry points are not installed or exported by the product target.
 
-The migration preserved production function bodies while moving the APIs to descriptive source and header paths. No production algorithm change is intended. APIs retaining the `_experiment` suffix are not presented as fully validated primitives because their status has not been independently cleared.
+The migration preserved production function bodies while moving the APIs to descriptive source and header paths. No production algorithm change is intended. Some APIs still retain historical suffixes pending naming cleanup; those suffixes alone do not describe the original validation state. Original validation evidence remains in the preserved oracle records.
 
 ## Test evidence
 

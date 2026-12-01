@@ -1,6 +1,6 @@
-#include <codivera/a_law_decode_q.h>
+#include <codivera/a_law_decode_q15.h>
 
-int16_t codivera_a_law_decode_q15_experiment(uint8_t code)
+int16_t codivera_a_law_decode_q15(uint8_t code)
 {
     uint8_t value = (uint8_t)(code ^ UINT8_C(0x55));
     int32_t sample = (int32_t)(value & UINT8_C(0x0f)) << 4;

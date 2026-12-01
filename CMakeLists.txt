@@ -18,8 +18,8 @@ endif()
 option(CODIVERA_BUILD_INT128_REFERENCE_TESTS "Enable wide-integer oracle tests when supported" ${_codivera_int128_default})
 
 set(CODIVERA_SOURCES
-    src/a_law_decode_q15_experiment.c
-    src/a_law_encode_q15_experiment.c
+    src/a_law_decode_q15.c
+    src/a_law_encode_q15.c
     src/bcd_add_u32.c
     src/bcd_clamp_u32.c
     src/bcd_compare_u32.c
@@ -78,8 +78,8 @@ set(CODIVERA_SOURCES
     src/majority_decode7_u32.c
     src/modbus_silent_interval_u32.c
     src/mqtt_remaining_length_bytes_u32.c
-    src/mu_law_decode_q15_experiment.c
-    src/mu_law_encode_q15_experiment.c
+    src/mu_law_decode_q15.c
+    src/mu_law_encode_q15.c
     src/onewire_crc8_step_u32.c
     src/onewire_rom_validate_u32.c
     src/onewire_search_branch_u32.c
@@ -237,7 +237,15 @@ if(CODIVERA_BUILD_TESTS)
       string(REGEX REPLACE "(#include[ \t]*[<\"])([^>\"\n]*/)?pc_([A-Za-z0-9_]+)\\.h[>\"]" "#include <codivera/\\3.h>" module_test_contents "${module_test_contents}")
       string(REGEX REPLACE "(#include[ \t]*[<\"])([^>\"\n]*/)?canfd_crc_bits_u32\\.h[>\"]" "#include <codivera/canfd_crc_bits_u32.h>" module_test_contents "${module_test_contents}")
       string(REGEX REPLACE "(#include[ \t]*[<\"])([^>\"\n]*/)?roundmath/([^>\"\n]+)\\.h[>\"]" "#include <codivera/\\3.h>" module_test_contents "${module_test_contents}")
+      string(REPLACE "codivera/a_law_decode_q.h" "codivera/a_law_decode_q15.h" module_test_contents "${module_test_contents}")
+      string(REPLACE "codivera/a_law_encode_q.h" "codivera/a_law_encode_q15.h" module_test_contents "${module_test_contents}")
+      string(REPLACE "codivera/mu_law_decode_q.h" "codivera/mu_law_decode_q15.h" module_test_contents "${module_test_contents}")
+      string(REPLACE "codivera/mu_law_encode_q.h" "codivera/mu_law_encode_q15.h" module_test_contents "${module_test_contents}")
       string(REPLACE "pc_" "codivera_" module_test_contents "${module_test_contents}")
+      string(REPLACE "codivera_a_law_decode_q15_experiment" "codivera_a_law_decode_q15" module_test_contents "${module_test_contents}")
+      string(REPLACE "codivera_a_law_encode_q15_experiment" "codivera_a_law_encode_q15" module_test_contents "${module_test_contents}")
+      string(REPLACE "codivera_mu_law_decode_q15_experiment" "codivera_mu_law_decode_q15" module_test_contents "${module_test_contents}")
+      string(REPLACE "codivera_mu_law_encode_q15_experiment" "codivera_mu_law_encode_q15" module_test_contents "${module_test_contents}")
       string(REPLACE "canfd_crc_bits_u32(" "codivera_canfd_crc_bits_u32(" module_test_contents "${module_test_contents}")
       set(snapshot_test "${snapshot_dir}/${test_stem}.c")
       file(WRITE "${snapshot_test}" "${module_test_contents}")

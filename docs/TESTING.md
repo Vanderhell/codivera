@@ -26,6 +26,10 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release. Chec
 - CTest includes independent compile/link checks for each of the 97 public headers and a C++98 translation unit that includes all public headers.
 - The API reference generator now lists direct-call source paths, including current root tests and preserved oracle-module tests. Its latest inventory found direct calls for 96/96 public APIs. This is source-level coverage evidence; it does not certify assertion quality, independent-oracle quality, or that every optional test target was enabled in a particular build.
 
+## Product API naming update
+
+The four G.711 A-law/?-law APIs were renamed to remove the research-state suffix while preserving their production function bodies. Their preserved direct oracle tests are translated by CMake to call the current `codivera_*_q15` symbols. On the current local change, MSVC 19.42.34444.0 Debug built and ran these four preserved tests: **4/4 PASS**. This targeted result does not replace the full compiler matrix or sanitizer validation for this change.
+
 ## Test suites and API coverage
 
 There are 96 callable public APIs. Eight added direct test files cover CAN-FD DLC conversion, GNSS time-of-week operations, IEEE 802.15.4 timing operations, and LoRa data-rate/payload operations. CMake registers all maintained test programs and, when requested, migrated preserved module tests. To inspect the complete per-symbol call inventory, regenerate `docs/API_REFERENCE.md` with `python tools/generate_api_reference.py`.

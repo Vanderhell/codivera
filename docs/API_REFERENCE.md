@@ -8,17 +8,17 @@ This index lists the declarations installed by the library. Signatures and funct
 
 ## Functions
 
-### `codivera_a_law_decode_q15_experiment`
+### `codivera_a_law_decode_q15`
 
-- Header: `include/codivera/a_law_decode_q.h`
-- Declaration: `int16_t codivera_a_law_decode_q15_experiment(uint8_t code);`
+- Header: `include/codivera/a_law_decode_q15.h`
+- Declaration: `int16_t codivera_a_law_decode_q15(uint8_t code);`
 - Header contract: Decode any A-law octet into a signed linear int16 sample. Every 8-bit pattern is a valid code; decoded values are in [-32256, 32256].
 - Direct test source(s): `../tests/oracle/legacy_modules/1092_a-law-decode-q/tests/test_a_law_decode.c`
 
-### `codivera_a_law_encode_q15_experiment`
+### `codivera_a_law_encode_q15`
 
-- Header: `include/codivera/a_law_encode_q.h`
-- Declaration: `uint8_t codivera_a_law_encode_q15_experiment(int16_t pcm_q15);`
+- Header: `include/codivera/a_law_encode_q15.h`
+- Declaration: `uint8_t codivera_a_law_encode_q15(int16_t pcm_q15);`
 - Header contract: Encode any signed int16 linear PCM/Q15 sample into one A-law octet. All int16 inputs are accepted; the operation returns a code directly and has no failure path.
 - Direct test source(s): `../tests/oracle/legacy_modules/1091_a-law-encode-q/tests/test_a_law.c`
 
@@ -428,17 +428,17 @@ This index lists the declarations installed by the library. Signatures and funct
 - Header contract: Return the canonical MQTT Variable Byte Integer length (1..4 bytes). Values above 268435455 and null output are rejected; output is unchanged.
 - Direct test source(s): `../tests/4141_mqtt-remaining-length-bytes-u32_differential.c`, `../tests/oracle/legacy_modules/4141_mqtt-remaining-length-bytes-u32/tests/differential.c`
 
-### `codivera_mu_law_decode_q15_experiment`
+### `codivera_mu_law_decode_q15`
 
-- Header: `include/codivera/mu_law_decode_q.h`
-- Declaration: `int16_t codivera_mu_law_decode_q15_experiment(uint8_t code);`
+- Header: `include/codivera/mu_law_decode_q15.h`
+- Declaration: `int16_t codivera_mu_law_decode_q15(uint8_t code);`
 - Header contract: Decode any mu-law octet into a signed linear int16 sample. Every 8-bit pattern is valid; decoded magnitudes are at most 32124.
 - Direct test source(s): `../tests/oracle/legacy_modules/1090_mu-law-decode-q/tests/test_mu_law_decode.c`
 
-### `codivera_mu_law_encode_q15_experiment`
+### `codivera_mu_law_encode_q15`
 
-- Header: `include/codivera/mu_law_encode_q.h`
-- Declaration: `uint8_t codivera_mu_law_encode_q15_experiment(int16_t pcm_q15);`
+- Header: `include/codivera/mu_law_encode_q15.h`
+- Declaration: `uint8_t codivera_mu_law_encode_q15(int16_t pcm_q15);`
 - Header contract: Encode any signed int16 linear PCM/Q15 sample into one mu-law octet. The encoder clips magnitude to 32635 before applying the standard 0x84 bias.
 - Direct test source(s): `../tests/oracle/legacy_modules/1089_mu-law-encode-q/tests/test_mu_law.c`
 

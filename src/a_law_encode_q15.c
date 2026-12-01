@@ -1,6 +1,6 @@
-#include <codivera/mu_law_encode_q.h>
+#include <codivera/a_law_encode_q15.h>
 
-uint8_t codivera_mu_law_encode_q15_experiment(int16_t pcm_q15)
+uint8_t codivera_a_law_encode_q15(int16_t pcm_q15)
 {
     static const uint16_t segment_end[8] = {
         UINT16_C(0x00ff), UINT16_C(0x01ff), UINT16_C(0x03ff), UINT16_C(0x07ff),
@@ -12,20 +12,19 @@ uint8_t codivera_mu_law_encode_q15_experiment(int16_t pcm_q15)
     unsigned segment;
     uint8_t code;
 
-    if (sample < 0) {
-        magnitude = (uint32_t)(-sample);
-        mask = UINT8_C(0x7f);
-    } else {
+    if (sample >= 0) {
         magnitude = (uint32_t)sample;
-        mask = UINT8_C(0xff);
+        mask = UINT8_C(0xd5);
+    } else {
+        magnitude = (uint32_t)(-sample - 1);
+        mask = UINT8_C(0x55);
     }
-    if (magnitude > UINT32_C(32635)) magnitude = UINT32_C(32635);
-    magnitude += UINT32_C(0x84);
     for (segment = 0; segment < 8u && magnitude > segment_end[segment]; ++segment) { }
     if (segment >= 8u) {
         code = UINT8_C(0x7f);
     } else {
-        code = (uint8_t)((segment << 4) | ((magnitude >> (segment + 3u)) & UINT32_C(0x0f)));
+        unsigned shift = segment < 2u ? 4u : segment + 3u;
+        code = (uint8_t)((segment << 4) | ((magnitude >> shift) & UINT32_C(0x0f)));
     }
     return (uint8_t)(code ^ mask);
 }
