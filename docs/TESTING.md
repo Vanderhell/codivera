@@ -10,6 +10,10 @@ ctest --test-dir build -C Debug --output-on-failure
 
 Use a separate build directory with CMAKE_BUILD_TYPE=Release. Test checks remain active in both configurations. Optional wide-integer reference tests are built when supported by the selected compiler.
 
+## G.711 direct API coverage
+
+The A-law and mu-law encode/decode APIs each have a direct unit-test executable. Decode tests exhaust all 256 codewords against independent segment/mantissa formulas and canonical endpoint vectors. Encode tests exhaust all 65,536 int16 inputs for monotonic decoded output; they also check zero/sign behavior and full-scale clipping vectors. The encode monotonicity checks are round-trip properties, not a complete independent encoder oracle.
+
 ## Recorded results
 
 | Compiler | Debug | Release | Scope |
@@ -21,3 +25,4 @@ Use a separate build directory with CMAKE_BUILD_TYPE=Release. Test checks remain
 The protocol differential test runs 100,000 deterministic cases for applicable range and conversion APIs and exhaustively checks the CRC-8 state/byte domain. The test corpus includes invalid inputs and output-preservation checks where applicable. These results are not exhaustive over the full input domains of all APIs.
 
 The updated four G.711 conversion tests passed 4/4 with MSVC Debug. Targeted Clang UBSan trap instrumentation passed for the protocol differential test and its implementation units. Full-library ASan/UBSan: NOT RUN. ESP32-S3 API validation: HW NOT VERIFIED. Per-operation cycles and isolated memory: NOT MEASURED.
+Current workspace verification after adding the G.711 direct tests and correcting the C++ header smoke test: GCC 16.1.0 strict Debug 189/189 PASS; GCC 16.1.0 strict Release 189/189 PASS. These runs include all public-header checks and the four new direct G.711 tests.

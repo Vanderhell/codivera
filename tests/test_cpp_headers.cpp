@@ -1,5 +1,5 @@
-#include <codivera/a_law_decode_q.h>
-#include <codivera/a_law_encode_q.h>
+#include <codivera/a_law_decode_q15.h>
+#include <codivera/a_law_encode_q15.h>
 #include <codivera/bcd_add_u32.h>
 #include <codivera/bcd_clamp_u32.h>
 #include <codivera/bcd_compare_u32.h>
@@ -25,6 +25,7 @@
 #include <codivera/cobs_overhead_u32.h>
 #include <codivera/complement_code_decode_u32.h>
 #include <codivera/complement_code_validate_u32.h>
+#include <codivera/cpx_q.h>
 #include <codivera/cpx_symbol_distance_q.h>
 #include <codivera/escape_count_u32.h>
 #include <codivera/gnss_tow_delta_u32.h>
@@ -58,8 +59,8 @@
 #include <codivera/majority_decode7_u32.h>
 #include <codivera/modbus_silent_interval_u32.h>
 #include <codivera/mqtt_remaining_length_bytes_u32.h>
-#include <codivera/mu_law_decode_q.h>
-#include <codivera/mu_law_encode_q.h>
+#include <codivera/mu_law_decode_q15.h>
+#include <codivera/mu_law_encode_q15.h>
 #include <codivera/onewire_crc8_step_u32.h>
 #include <codivera/onewire_rom_validate_u32.h>
 #include <codivera/onewire_search_branch_u32.h>
@@ -94,4 +95,8 @@
 #include <codivera/usb_endpoint_interval_u32.h>
 #include <codivera/usb_frame_number_delta_u32.h>
 #include <codivera/usb_microframe_delta_u32.h>
-int main() { return 0; }
+
+int main()
+{
+    return 0;
+}
