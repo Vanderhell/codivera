@@ -32,3 +32,9 @@ Current workspace verification after adding the G.711 direct tests and correctin
 `codivera_pack_fixed_width_u32` and `codivera_unpack_fixed_width_u32` have direct tests using independent bit-by-bit little-endian references. The pack test checks every width from 0 through 32 and 100,000 deterministic width/count/value cases; it also checks capacity, parameter and output-preservation failures. The unpack test checks all widths and 100,000 deterministic valid streams, output guards, malformed padding, incorrect byte counts, invalid parameters and output preservation. Both test programs use explicit checks and remain active with `NDEBUG`.
 
 Current strict GCC 16.1.0 verification: Debug build and CTest 279/279 PASS, including archived oracle-module tests. Release build and CTest 189/189 PASS, with the archived-module test option disabled for that configuration because Ninja on this Windows host could not create one archived test's long object-directory path. The two fixed-width tests passed in both configurations. The archived oracle tests remain preserved and ran in Debug; they were not included in the Release count.
+
+## 1-Wire search and ROM validation
+
+The ROM validator test uses the public header and an independent CRC-8 oracle represented in the non-reflected polynomial form. It checks 65,536 prefix cases, 1,000,000 deterministic full-width ROM words and constructed valid/CRC-corrupted values. The branch and discrepancy tests now use Release-active explicit checks, exhaust valid truth tables and discrepancy positions, and test NULL outputs, out-of-range parameters including `UINT32_MAX`, and unchanged outputs on failure.
+
+After these test updates, strict GCC 16.1.0 full Debug CTest passed 279/279, including preserved archived tests. Full Release CTest passed 189/189 with archived tests disabled due the Windows Ninja object-path limitation documented above. Sanitizers and hardware were not rerun.
