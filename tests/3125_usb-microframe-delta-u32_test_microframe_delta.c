@@ -1,9 +1,10 @@
-#include <assert.h>
+#include <codivera/usb_microframe_delta_u32.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stddef.h>
-bool codivera_usb_microframe_delta_u32(uint32_t,uint32_t,uint32_t *);
+#include <stdio.h>
 
+#define CHECK(x) do { if (!(x)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #x); return 1; } } while (0)
 static uint32_t oracle(uint32_t previous,uint32_t current)
 {
     return (uint32_t)(((uint64_t)current+UINT64_C(16384)-previous)%UINT64_C(16384));
@@ -18,9 +19,9 @@ int main(void)
         uint32_t previous=starts[s];
         uint32_t current=(previous+delta)&UINT32_C(0x3FFF);
         uint32_t actual=UINT32_C(0xA5);
-        assert(codivera_usb_microframe_delta_u32(previous,current,&actual));
-        assert(actual==oracle(previous,current));
-        assert(actual==delta);
+        CHECK(codivera_usb_microframe_delta_u32(previous,current,&actual));
+        CHECK(actual==oracle(previous,current));
+        CHECK(actual==delta);
     }
     {
         uint32_t state=UINT32_C(0x3125C0DE);
@@ -29,16 +30,16 @@ int main(void)
             uint32_t previous,current,actual=0u;
             state=state*UINT32_C(1664525)+UINT32_C(1013904223); previous=state&UINT32_C(0x3FFF);
             state=state*UINT32_C(1664525)+UINT32_C(1013904223); current=state&UINT32_C(0x3FFF);
-            assert(codivera_usb_microframe_delta_u32(previous,current,&actual));
-            assert(actual==oracle(previous,current));
+            CHECK(codivera_usb_microframe_delta_u32(previous,current,&actual));
+            CHECK(actual==oracle(previous,current));
         }
     }
     {
         uint32_t out=UINT32_C(0x5A);
-        assert(!codivera_usb_microframe_delta_u32(16384u,0u,&out)&&out==0x5Au);
-        assert(!codivera_usb_microframe_delta_u32(0u,16384u,&out)&&out==0x5Au);
-        assert(!codivera_usb_microframe_delta_u32(UINT32_MAX,0u,&out)&&out==0x5Au);
-        assert(!codivera_usb_microframe_delta_u32(0u,0u,NULL));
+        CHECK(!codivera_usb_microframe_delta_u32(16384u,0u,&out)&&out==0x5Au);
+        CHECK(!codivera_usb_microframe_delta_u32(0u,16384u,&out)&&out==0x5Au);
+        CHECK(!codivera_usb_microframe_delta_u32(UINT32_MAX,0u,&out)&&out==0x5Au);
+        CHECK(!codivera_usb_microframe_delta_u32(0u,0u,NULL));
     }
     return 0;
 }

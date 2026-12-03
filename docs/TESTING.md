@@ -38,3 +38,9 @@ Current strict GCC 16.1.0 verification: Debug build and CTest 279/279 PASS, incl
 The ROM validator test uses the public header and an independent CRC-8 oracle represented in the non-reflected polynomial form. It checks 65,536 prefix cases, 1,000,000 deterministic full-width ROM words and constructed valid/CRC-corrupted values. The branch and discrepancy tests now use Release-active explicit checks, exhaust valid truth tables and discrepancy positions, and test NULL outputs, out-of-range parameters including `UINT32_MAX`, and unchanged outputs on failure.
 
 After these test updates, strict GCC 16.1.0 full Debug CTest passed 279/279, including preserved archived tests. Full Release CTest passed 189/189 with archived tests disabled due the Windows Ninja object-path limitation documented above. Sanitizers and hardware were not rerun.
+
+## USB timing helpers
+
+The endpoint-interval test exhaustively compares all speed/type codes 0..4 and interval descriptors 0..255 against a descriptor-rule reference; it also checks invalid `UINT32_MAX` parameters and output preservation. Frame-number delta is checked for all 2048 × 2048 valid input pairs. Microframe delta is checked across all delta values from four wrap-sensitive starting positions and 1,000,000 deterministic input pairs. These tests use active explicit checks, include their public headers, and verify invalid inputs and failure preservation.
+
+The three USB tests compiled with GCC 16.1.0 `-std=c99 -Wall -Wextra -Wpedantic -Werror` and passed individually in Debug (`-O0 -g`) and Release (`-O2 -DNDEBUG`). The full CTest suite was not rerun after these USB test-only edits. Sanitizers and hardware were not run.
