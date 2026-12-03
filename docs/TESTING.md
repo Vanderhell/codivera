@@ -26,3 +26,9 @@ The protocol differential test runs 100,000 deterministic cases for applicable r
 
 The updated four G.711 conversion tests passed 4/4 with MSVC Debug. Targeted Clang UBSan trap instrumentation passed for the protocol differential test and its implementation units. Full-library ASan/UBSan: NOT RUN. ESP32-S3 API validation: HW NOT VERIFIED. Per-operation cycles and isolated memory: NOT MEASURED.
 Current workspace verification after adding the G.711 direct tests and correcting the C++ header smoke test: GCC 16.1.0 strict Debug 189/189 PASS; GCC 16.1.0 strict Release 189/189 PASS. These runs include all public-header checks and the four new direct G.711 tests.
+
+## Fixed-width packing coverage
+
+`codivera_pack_fixed_width_u32` and `codivera_unpack_fixed_width_u32` have direct tests using independent bit-by-bit little-endian references. The pack test checks every width from 0 through 32 and 100,000 deterministic width/count/value cases; it also checks capacity, parameter and output-preservation failures. The unpack test checks all widths and 100,000 deterministic valid streams, output guards, malformed padding, incorrect byte counts, invalid parameters and output preservation. Both test programs use explicit checks and remain active with `NDEBUG`.
+
+Current strict GCC 16.1.0 verification: Debug build and CTest 279/279 PASS, including archived oracle-module tests. Release build and CTest 189/189 PASS, with the archived-module test option disabled for that configuration because Ninja on this Windows host could not create one archived test's long object-directory path. The two fixed-width tests passed in both configurations. The archived oracle tests remain preserved and ran in Debug; they were not included in the Release count.
