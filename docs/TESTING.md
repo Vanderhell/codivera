@@ -19,3 +19,10 @@ Test cases are maintained in the tests directory. Optional extended or compiler-
 - Direct API call scan: 96/96 public callable functions are called from test source compiled into a CTest-registered executable. This records direct call coverage; it is not branch or exhaustive correctness coverage.
 - Sanitizers: MSYS2 Clang 22.1.7, Debug, `-fsanitize=address,undefined` ? configure, build and all registered CTest tests passed.
 - Host matrix: GCC 16.1.0 and Clang 22.1.8 (Windows GNU target), Debug and Release; MSVC 19.42.34444.0, Debug and Release ? configure, build and CTest passed.
+
+## ESP32-S3 validation (2026-12-08)
+
+- Result: `CODIVERA_HW_ALL_PASS`, 92/92 enabled test programs passed on ESP32-S3 rev v0.2 at 240 MHz.
+- Build: ESP-IDF 5.5.1, Xtensa GCC 14.2.0, `-O3`; assertions enabled using `-UNDEBUG`.
+- Replaced one test-only `__int128` square-distance oracle with an independent portable two-limb reference so this test runs on Xtensa C99 targets. Production algorithms were unchanged.
+- Full validation firmware image: 393,008 bytes. Per-API cycles and isolated library flash/RAM/stack usage were not measured.
