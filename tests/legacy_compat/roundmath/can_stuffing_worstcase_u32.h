@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_CAN_STUFFING_WORSTCASE_U32_H
-#define CODIVERA_LEGACY_CAN_STUFFING_WORSTCASE_U32_H
-
-#include <codivera/can_stuffing_worstcase_u32.h>
-#define pc_can_stuffing_worstcase_u32 codivera_can_stuffing_worstcase_u32
-
-#endif /* CODIVERA_LEGACY_CAN_STUFFING_WORSTCASE_U32_H */

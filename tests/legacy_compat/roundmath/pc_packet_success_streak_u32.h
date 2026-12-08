@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_PC_PACKET_SUCCESS_STREAK_U32_H
-#define CODIVERA_LEGACY_PC_PACKET_SUCCESS_STREAK_U32_H
-
-#include <codivera/packet_success_streak_u32.h>
-#define pc_packet_success_streak_u32 codivera_packet_success_streak_u32
-
-#endif /* CODIVERA_LEGACY_PC_PACKET_SUCCESS_STREAK_U32_H */

@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_PC_LORA_SYMBOL_COUNT_LIMIT_U32_H
-#define CODIVERA_LEGACY_PC_LORA_SYMBOL_COUNT_LIMIT_U32_H
-
-#include <codivera/lora_symbol_count_limit_u32.h>
-#define pc_lora_symbol_count_limit_u32 codivera_lora_symbol_count_limit_u32
-
-#endif /* CODIVERA_LEGACY_PC_LORA_SYMBOL_COUNT_LIMIT_U32_H */

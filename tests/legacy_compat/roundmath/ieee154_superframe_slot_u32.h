@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_IEEE154_SUPERFRAME_SLOT_U32_H
-#define CODIVERA_LEGACY_IEEE154_SUPERFRAME_SLOT_U32_H
-
-#include <codivera/ieee154_superframe_slot_u32.h>
-#define pc_ieee154_superframe_slot_u32 codivera_ieee154_superframe_slot_u32
-
-#endif /* CODIVERA_LEGACY_IEEE154_SUPERFRAME_SLOT_U32_H */

@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_PC_USB_ENDPOINT_INTERVAL_U32_H
-#define CODIVERA_LEGACY_PC_USB_ENDPOINT_INTERVAL_U32_H
-
-#include <codivera/usb_endpoint_interval_u32.h>
-#define pc_usb_endpoint_interval_u32 codivera_usb_endpoint_interval_u32
-
-#endif /* CODIVERA_LEGACY_PC_USB_ENDPOINT_INTERVAL_U32_H */

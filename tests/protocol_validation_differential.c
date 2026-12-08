@@ -2,11 +2,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "codivera/i2c_address7_validate_u32.h"
-#include "codivera/lin_wakeup_pulse_check_u32.h"
-#include "codivera/onewire_crc8_step_u32.h"
-#include "codivera/onewire_write0_window_u32.h"
-#include "codivera/spi_cs_setup_ticks_u32.h"
+#include <codivera/i2c_address7_validate_u32.h>
+#include <codivera/lin_wakeup_pulse_check_u32.h>
+#include <codivera/onewire_crc8_step_u32.h>
+#include <codivera/onewire_write0_window_u32.h>
+#include <codivera/spi_cs_setup_ticks_u32.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 

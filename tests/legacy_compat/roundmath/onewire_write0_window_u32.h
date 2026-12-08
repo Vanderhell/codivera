@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_ONEWIRE_WRITE0_WINDOW_U32_H
-#define CODIVERA_LEGACY_ONEWIRE_WRITE0_WINDOW_U32_H
-
-#include <codivera/onewire_write0_window_u32.h>
-#define pc_onewire_write0_window_u32 codivera_onewire_write0_window_u32
-
-#endif /* CODIVERA_LEGACY_ONEWIRE_WRITE0_WINDOW_U32_H */

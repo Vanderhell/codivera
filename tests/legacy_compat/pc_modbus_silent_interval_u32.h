@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_PC_MODBUS_SILENT_INTERVAL_U32_H
-#define CODIVERA_LEGACY_PC_MODBUS_SILENT_INTERVAL_U32_H
-
-#include <codivera/modbus_silent_interval_u32.h>
-#define pc_modbus_silent_interval_u32 codivera_modbus_silent_interval_u32
-
-#endif /* CODIVERA_LEGACY_PC_MODBUS_SILENT_INTERVAL_U32_H */

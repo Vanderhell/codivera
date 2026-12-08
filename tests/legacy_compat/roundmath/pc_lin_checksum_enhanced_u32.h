@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_PC_LIN_CHECKSUM_ENHANCED_U32_H
-#define CODIVERA_LEGACY_PC_LIN_CHECKSUM_ENHANCED_U32_H
-
-#include <codivera/lin_checksum_enhanced_u32.h>
-#define pc_lin_checksum_enhanced_u32 codivera_lin_checksum_enhanced_u32
-
-#endif /* CODIVERA_LEGACY_PC_LIN_CHECKSUM_ENHANCED_U32_H */

@@ -1,7 +1,0 @@
-#ifndef CODIVERA_LEGACY_TABLE_VALIDATE_MONOTONIC_I32_H
-#define CODIVERA_LEGACY_TABLE_VALIDATE_MONOTONIC_I32_H
-
-#include <codivera/table_validate_monotonic_i32.h>
-#define pc_table_validate_monotonic_i32 codivera_table_validate_monotonic_i32
-
-#endif /* CODIVERA_LEGACY_TABLE_VALIDATE_MONOTONIC_I32_H */
