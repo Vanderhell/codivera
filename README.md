@@ -50,15 +50,7 @@ Include `include/` and compile the selected operation’s `src/<operation>.c` fi
 
 ## Validation and limits
 
-Direct-call test sources cover all 96 public functions. GCC strict C99 Debug/Release passed 275/275 tests per configuration on the protocol-test revision. MSVC and ClangCL passed 272/272 on the preceding full-suite revision; the four updated G.711 tests separately passed 4/4 with MSVC Debug. Full-library ASan/UBSan: NOT RUN. ESP32-S3: HW NOT VERIFIED. Per-operation cycles and isolated flash, RAM, and stack: NOT MEASURED. See Testing, Audit, and Performance for scope.
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
 
 ## License
 
