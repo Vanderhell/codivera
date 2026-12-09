@@ -53,7 +53,7 @@ The uninstrumented validation link map attributes **9785 bytes of linked flash s
 | `codivera_ieee154_superframe_slot_u32` | 18 | 58 | 36 | 325 |
 | `codivera_ipv4_common_prefix_u32` | 1065539 | 53 | 38 | 1616 |
 | `codivera_ipv4_is_linklocal_bool` | 1065540 | 32 | 32 | 160 |
-| `codivera_ipv4_is_loopback_bool` | 0 | NOT EXERCISED | — | — |
+| `codivera_ipv4_is_loopback_bool` | 64 | 35 | 32 | 224 |
 | `codivera_ipv4_is_multicast_bool` | 1 | 202 | 202 | 202 |
 | `codivera_ipv4_is_private_bool` | 18891345 | 40 | 40 | 1518 |
 | `codivera_ipv4_mask_from_prefix_u32` | 257 | 42 | 36 | 617 |
@@ -64,11 +64,11 @@ The uninstrumented validation link map attributes **9785 bytes of linked flash s
 | `codivera_lin_pid_validate_u32` | 1000320 | 37 | 37 | 1416 |
 | `codivera_lin_wakeup_pulse_check_u32` | 100008 | 32 | 32 | 1448 |
 | `codivera_load_be16_u32` | 131076 | 54 | 42 | 1433 |
-| `codivera_load_be24_u32` | 0 | NOT EXERCISED | — | — |
-| `codivera_load_be32_u32` | 0 | NOT EXERCISED | — | — |
+| `codivera_load_be24_u32` | 64 | 69 | 56 | 888 |
+| `codivera_load_be32_u32` | 64 | 76 | 64 | 887 |
 | `codivera_load_le16_u32` | 131076 | 50 | 42 | 1483 |
-| `codivera_load_le24_u32` | 0 | NOT EXERCISED | — | — |
-| `codivera_load_le32_u32` | 0 | NOT EXERCISED | — | — |
+| `codivera_load_le24_u32` | 64 | 68 | 56 | 835 |
+| `codivera_load_le32_u32` | 64 | 70 | 59 | 796 |
 | `codivera_lora_lowdatarate_flag_u32` | 100039 | 67 | 45 | 1502 |
 | `codivera_lora_payload_symbols_u32` | 153254 | 295 | 49 | 2385 |
 | `codivera_lora_symbol_count_limit_u32` | 165537 | 39 | 39 | 1472 |
@@ -86,21 +86,21 @@ The uninstrumented validation link map attributes **9785 bytes of linked flash s
 | `codivera_pack_fixed_width_u32` | 100039 | 1900 | 44 | 5550 |
 | `codivera_pack_u16_pair_u32` | 1131072 | 34 | 34 | 1413 |
 | `codivera_packet_success_streak_u32` | 2131078 | 38 | 38 | 1474 |
-| `codivera_rgb565_pack_u32` | 0 | NOT EXERCISED | — | — |
-| `codivera_rgb565_unpack_b_u8` | 0 | NOT EXERCISED | — | — |
-| `codivera_rgb565_unpack_g_u8` | 0 | NOT EXERCISED | — | — |
-| `codivera_rgb565_unpack_r_u8` | 0 | NOT EXERCISED | — | — |
+| `codivera_rgb565_pack_u32` | 64 | 46 | 40 | 470 |
+| `codivera_rgb565_unpack_b_u8` | 64 | 34 | 34 | 40 |
+| `codivera_rgb565_unpack_g_u8` | 64 | 34 | 34 | 40 |
+| `codivera_rgb565_unpack_r_u8` | 64 | 36 | 34 | 187 |
 | `codivera_rgb_to_hsl_q` | 64 | 758 | 705 | 2854 |
 | `codivera_rgb_to_hsv_q` | 64 | 731 | 689 | 2097 |
 | `codivera_rll_violation_count_u32` | 1327687 | 333 | 43 | 1822 |
 | `codivera_slip_encoded_length_u32` | 2000013 | 39 | 35 | 1477 |
 | `codivera_spi_cs_setup_ticks_u32` | 100011 | 280 | 43 | 1768 |
-| `codivera_store_be16_u32` | 0 | NOT EXERCISED | — | — |
-| `codivera_store_be24_u32` | 0 | NOT EXERCISED | — | — |
-| `codivera_store_be32_u32` | 0 | NOT EXERCISED | — | — |
-| `codivera_store_le16_u32` | 0 | NOT EXERCISED | — | — |
-| `codivera_store_le24_u32` | 0 | NOT EXERCISED | — | — |
-| `codivera_store_le32_u32` | 0 | NOT EXERCISED | — | — |
+| `codivera_store_be16_u32` | 64 | 63 | 51 | 824 |
+| `codivera_store_be24_u32` | 64 | 61 | 53 | 575 |
+| `codivera_store_be32_u32` | 64 | 57 | 50 | 545 |
+| `codivera_store_le16_u32` | 64 | 59 | 51 | 594 |
+| `codivera_store_le24_u32` | 64 | 61 | 53 | 593 |
+| `codivera_store_le32_u32` | 64 | 58 | 50 | 591 |
 | `codivera_table_spacing_max_i32` | 337256 | 197 | 50 | 2308 |
 | `codivera_table_spacing_min_i32` | 337256 | 198 | 49 | 2314 |
 | `codivera_table_uniform_step_i32` | 337258 | 57 | 49 | 1493 |

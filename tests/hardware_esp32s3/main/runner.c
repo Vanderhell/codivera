@@ -8,6 +8,22 @@ void hw_trace_dump(void);
 #include "codivera/rgb_to_hsl_q.h"
 #include "codivera/ipv4_is_multicast_bool.h"
 #include "codivera/ipv4_is_loopback_bool.h"
+#ifdef HW_PROFILE_MODE
+#include "codivera/load_be24_u32.h"
+#include "codivera/load_be32_u32.h"
+#include "codivera/load_le24_u32.h"
+#include "codivera/load_le32_u32.h"
+#include "codivera/rgb565_pack_u32.h"
+#include "codivera/rgb565_unpack_b_u8.h"
+#include "codivera/rgb565_unpack_g_u8.h"
+#include "codivera/rgb565_unpack_r_u8.h"
+#include "codivera/store_be16_u32.h"
+#include "codivera/store_be24_u32.h"
+#include "codivera/store_be32_u32.h"
+#include "codivera/store_le16_u32.h"
+#include "codivera/store_le24_u32.h"
+#include "codivera/store_le32_u32.h"
+#endif
 typedef int (*hw_test_fn)(void);
 typedef struct { const char *name; hw_test_fn run; } hw_test_case;
 int hw_test_0(void);
@@ -294,13 +310,9 @@ void app_main(void) {
   const unsigned total=(unsigned)(sizeof(tests)/sizeof(tests[0]));
   for (unsigned i=0u; i<total; ++i) {
 #ifdef HW_PROFILE_MODE
-    /* Large exhaustive RGB, endian and IPv4 sweeps were already run in the
-       non-instrumented correctness firmware. Keep the profiler bounded. */
-    if (strstr(tests[i].name, "exhaustive") != NULL ||
-        (i>=22u && i<=31u) || i==70u || i==71u) {
-      ++skipped;
-      continue;
-    }
+    /* Targeted trace image: correctness was run separately without hooks. */
+    ++skipped;
+    continue;
 #endif
     const int rc=tests[i].run();
     if (rc==0) ++passed;
@@ -313,13 +325,41 @@ void app_main(void) {
   for (unsigned i=0u; i<64u; ++i) {
     (void)codivera_rgb_to_hsv_q((uint8_t)(i*3u), (uint8_t)(i*5u), (uint8_t)(i*7u), &hsv);
     (void)codivera_rgb_to_hsl_q((uint8_t)(i*3u), (uint8_t)(i*5u), (uint8_t)(i*7u), &hsl);
-    sink = sink || codivera_ipv4_is_multicast_bool(0xe0000001u+i);
-    sink = sink || codivera_ipv4_is_loopback_bool(0x7f000001u+i);
+    sink = (bool)(sink | codivera_ipv4_is_multicast_bool(0xe0000001u+i));
+    sink = (bool)(sink | codivera_ipv4_is_loopback_bool(0x7f000001u+i));
   }
   (void)sink;
+  {
+    const uint8_t bytes[4]={0x12u,0x34u,0x56u,0x78u};
+    uint8_t out[4]={0u,0u,0u,0u};
+    uint32_t value=0u;
+    volatile uint32_t sink=0u;
+    for(unsigned i=0u;i<64u;++i){
+      (void)codivera_load_be24_u32(bytes,4u,&value); sink^=value;
+      (void)codivera_load_be32_u32(bytes,4u,&value); sink^=value;
+      (void)codivera_load_le24_u32(bytes,4u,&value); sink^=value;
+      (void)codivera_load_le32_u32(bytes,4u,&value); sink^=value;
+      sink^=codivera_rgb565_pack_u32((uint8_t)i,UINT8_C(127),UINT8_C(231));
+      sink^=codivera_rgb565_unpack_r_u8(UINT32_C(0xA53C));
+      sink^=codivera_rgb565_unpack_g_u8(UINT32_C(0xA53C));
+      sink^=codivera_rgb565_unpack_b_u8(UINT32_C(0xA53C));
+      (void)codivera_store_be16_u32(UINT32_C(0x1234),out,4u);
+      (void)codivera_store_be24_u32(UINT32_C(0x123456),out,4u);
+      (void)codivera_store_be32_u32(UINT32_C(0x12345678),out,4u);
+      (void)codivera_store_le16_u32(UINT32_C(0x1234),out,4u);
+      (void)codivera_store_le24_u32(UINT32_C(0x123456),out,4u);
+      (void)codivera_store_le32_u32(UINT32_C(0x12345678),out,4u);
+      sink^=out[i&3u];
+    }
+    (void)sink;
+  }
 #endif
-  if (passed+skipped==total) printf("CODIVERA_HW_ALL_PASS|passed=%u/%u|profile_skipped=%u|first_failed=0\n",passed,total,skipped);
+#ifdef HW_PROFILE_MODE
+  printf("CODIVERA_PROFILE_CALLS_DONE|skipped_correctness=%u/%u\n",skipped,total);
+#else
+  if (passed==total) printf("CODIVERA_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
   else printf("_HW_FAIL|passed=%u/%u\n",passed,total);
+#endif
 #ifdef HW_PROFILE_MODE
   hw_trace_dump();
 #endif
