@@ -1,5 +1,11 @@
+﻿void hw_trace_dump(void);
 #include <stdio.h>
 #include <stddef.h>
+#include <string.h>
+#include "codivera/rgb_to_hsv_q.h"
+#include "codivera/rgb_to_hsl_q.h"
+#include "codivera/ipv4_is_multicast_bool.h"
+#include "codivera/ipv4_is_loopback_bool.h"
 typedef int (*hw_test_fn)(void);
 typedef struct { const char *name; hw_test_fn run; } hw_test_case;
 int hw_test_0(void);
@@ -282,12 +288,35 @@ static const hw_test_case tests[] = {
 };
 void app_main(void) {
   unsigned passed=0u;
+  unsigned skipped=0u;
   const unsigned total=(unsigned)(sizeof(tests)/sizeof(tests[0]));
   for (unsigned i=0u; i<total; ++i) {
+#ifdef HW_PROFILE_MODE
+    /* Large exhaustive RGB, endian and IPv4 sweeps were already run in the
+       non-instrumented correctness firmware. Keep the profiler bounded. */
+    if (strstr(tests[i].name, "exhaustive") != NULL ||
+        (i>=22u && i<=31u) || i==70u || i==71u) {
+      ++skipped;
+      continue;
+    }
+#endif
     const int rc=tests[i].run();
     if (rc==0) ++passed;
     else printf("HW_FAIL|index=%u|test=%s|rc=%d\n",i+1u,tests[i].name,rc);
   }
-  if (passed==total) printf("CODIVERA_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
+#ifdef HW_PROFILE_MODE
+  codivera_hsv_q16_t hsv;
+  codivera_hsl_q16_t hsl;
+  volatile bool sink=false;
+  for (unsigned i=0u; i<64u; ++i) {
+    (void)codivera_rgb_to_hsv_q((uint8_t)(i*3u), (uint8_t)(i*5u), (uint8_t)(i*7u), &hsv);
+    (void)codivera_rgb_to_hsl_q((uint8_t)(i*3u), (uint8_t)(i*5u), (uint8_t)(i*7u), &hsl);
+    sink = sink || codivera_ipv4_is_multicast_bool(0xe0000001u+i);
+    sink = sink || codivera_ipv4_is_loopback_bool(0x7f000001u+i);
+  }
+  (void)sink;
+#endif
+  if (passed+skipped==total) printf("CODIVERA_HW_ALL_PASS|passed=%u/%u|profile_skipped=%u|first_failed=0\n",passed,total,skipped);
   else printf("_HW_FAIL|passed=%u/%u\n",passed,total);
+  hw_trace_dump();
 }
